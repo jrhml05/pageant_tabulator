@@ -17,19 +17,6 @@
       "source_location": "L9"
     },
     {
-      "id": "app_http_controllers_auth_logincontroller_logincontroller",
-      "label": "LoginController",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": "logincontroller",
-      "source_file": "app/Http/Controllers/Auth/LoginController.php",
-      "source_location": "L10"
-    },
-    {
       "id": "app_http_controllers_controller_controller",
       "label": "Controller",
       "_callable": true,
@@ -41,32 +28,6 @@
       "norm_label": "controller",
       "source_file": "app/Http/Controllers/Controller.php",
       "source_location": "L10"
-    },
-    {
-      "id": "app_http_controllers_homecontroller_homecontroller",
-      "label": "HomeController",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": "homecontroller",
-      "source_file": "app/Http/Controllers/HomeController.php",
-      "source_location": "L10"
-    },
-    {
-      "id": "app_providers_routeserviceprovider_routeserviceprovider",
-      "label": "RouteServiceProvider",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": "routeserviceprovider",
-      "source_file": "app/Providers/RouteServiceProvider.php",
-      "source_location": "L11"
     },
     {
       "id": "app_scoring_tabulator_tabulator",
@@ -95,19 +56,6 @@
       "source_location": "L13"
     },
     {
-      "id": "tests_unit_scoringrulestest_scoringrulestest",
-      "label": "ScoringRulesTest",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "Tabulator",
-      "file_type": "code",
-      "norm_label": "scoringrulestest",
-      "source_file": "tests/Unit/ScoringRulesTest.php",
-      "source_location": "L10"
-    },
-    {
       "id": "resources_js_app_signedouterror",
       "label": "SignedOutError",
       "_callable": true,
@@ -121,17 +69,30 @@
       "source_location": "L28"
     },
     {
-      "id": "app_http_middleware_authenticate_authenticate",
-      "label": "Authenticate",
+      "id": "app_scoring_points_points",
+      "label": "Points",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Authenticate",
+      "community_name": "Points",
       "file_type": "code",
-      "norm_label": "authenticate",
-      "source_file": "app/Http/Middleware/Authenticate.php",
-      "source_location": "L7"
+      "norm_label": "points",
+      "source_file": "app/Scoring/Points.php",
+      "source_location": "L5"
+    },
+    {
+      "id": "tests_unit_scoringrulestest_scoringrulestest",
+      "label": "ScoringRulesTest",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Points",
+      "file_type": "code",
+      "norm_label": "scoringrulestest",
+      "source_file": "tests/Unit/ScoringRulesTest.php",
+      "source_location": "L10"
     },
     {
       "id": "app_models_tiedecision_tiedecision",
@@ -145,19 +106,6 @@
       "norm_label": "tiedecision",
       "source_file": "app/Models/TieDecision.php",
       "source_location": "L7"
-    },
-    {
-      "id": "app_scoring_points_points",
-      "label": "Points",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "Segment",
-      "file_type": "code",
-      "norm_label": "points",
-      "source_file": "app/Scoring/Points.php",
-      "source_location": "L5"
     },
     {
       "id": "app_scoring_segment_segment",
@@ -342,19 +290,6 @@
       "source_location": "L12"
     },
     {
-      "id": "app_http_controllers_segmentcontroller_segmentcontroller",
-      "label": "SegmentController",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 34,
-      "community_name": "Score",
-      "file_type": "code",
-      "norm_label": "segmentcontroller",
-      "source_file": "app/Http/Controllers/SegmentController.php",
-      "source_location": "L11"
-    },
-    {
       "id": "app_http_livewire_judge_scoresheet_scoresheet",
       "label": "ScoreSheet",
       "_callable": true,
@@ -433,17 +368,43 @@
       "source_location": "L17"
     },
     {
-      "id": "app_http_middleware_encryptcookies_encryptcookies",
-      "label": "EncryptCookies",
+      "id": "tests_testcase_testcase",
+      "label": "TestCase",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Score",
+      "file_type": "code",
+      "norm_label": "testcase",
+      "source_file": "tests/TestCase.php",
+      "source_location": "L7"
+    },
+    {
+      "id": "app_http_controllers_auth_logincontroller_logincontroller",
+      "label": "LoginController",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 35,
-      "community_name": "EncryptCookies",
+      "community_name": "LoginController",
       "file_type": "code",
-      "norm_label": "encryptcookies",
-      "source_file": "app/Http/Middleware/EncryptCookies.php",
-      "source_location": "L7"
+      "norm_label": "logincontroller",
+      "source_file": "app/Http/Controllers/Auth/LoginController.php",
+      "source_location": "L10"
+    },
+    {
+      "id": "app_providers_routeserviceprovider_routeserviceprovider",
+      "label": "RouteServiceProvider",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "LoginController",
+      "file_type": "code",
+      "norm_label": "routeserviceprovider",
+      "source_file": "app/Providers/RouteServiceProvider.php",
+      "source_location": "L11"
     },
     {
       "id": "database_factories_userfactory_userfactory",
@@ -459,19 +420,6 @@
       "source_location": "L11"
     },
     {
-      "id": "app_http_middleware_preventrequestsduringmaintenance_preventrequestsduringmaintenance",
-      "label": "PreventRequestsDuringMaintenance",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "PreventRequestsDuringMaintenance",
-      "file_type": "code",
-      "norm_label": "preventrequestsduringmaintenance",
-      "source_file": "app/Http/Middleware/PreventRequestsDuringMaintenance.php",
-      "source_location": "L7"
-    },
-    {
       "id": "app_providers_eventserviceprovider_eventserviceprovider",
       "label": "EventServiceProvider",
       "_callable": true,
@@ -485,16 +433,29 @@
       "source_location": "L10"
     },
     {
-      "id": "app_http_middleware_trimstrings_trimstrings",
-      "label": "TrimStrings",
+      "id": "database_seeders_candidateseeder_candidateseeder",
+      "label": "CandidateSeeder",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 40,
-      "community_name": "TrimStrings",
+      "community_name": "Illuminate\\Database\\Seeder",
       "file_type": "code",
-      "norm_label": "trimstrings",
-      "source_file": "app/Http/Middleware/TrimStrings.php",
+      "norm_label": "candidateseeder",
+      "source_file": "database/seeders/CandidateSeeder.php",
+      "source_location": "L8"
+    },
+    {
+      "id": "database_seeders_databaseseeder_databaseseeder",
+      "label": "DatabaseSeeder",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 40,
+      "community_name": "Illuminate\\Database\\Seeder",
+      "file_type": "code",
+      "norm_label": "databaseseeder",
+      "source_file": "database/seeders/DatabaseSeeder.php",
       "source_location": "L7"
     },
     {
@@ -511,56 +472,17 @@
       "source_location": "L14"
     },
     {
-      "id": "database_seeders_candidateseeder_candidateseeder",
-      "label": "CandidateSeeder",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "candidateseeder",
-      "source_file": "database/seeders/CandidateSeeder.php",
-      "source_location": "L8"
-    },
-    {
-      "id": "database_seeders_databaseseeder_databaseseeder",
-      "label": "DatabaseSeeder",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "databaseseeder",
-      "source_file": "database/seeders/DatabaseSeeder.php",
-      "source_location": "L7"
-    },
-    {
-      "id": "database_seeders_userseeder_userseeder",
-      "label": "UserSeeder",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "userseeder",
-      "source_file": "database/seeders/UserSeeder.php",
-      "source_location": "L12"
-    },
-    {
-      "id": "app_http_middleware_trustproxies_trustproxies",
-      "label": "TrustProxies",
+      "id": "tests_createsapplication_createsapplication",
+      "label": "CreatesApplication",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 42,
-      "community_name": "TrustProxies",
+      "community_name": "CreatesApplication",
       "file_type": "code",
-      "norm_label": "trustproxies",
-      "source_file": "app/Http/Middleware/TrustProxies.php",
-      "source_location": "L8"
+      "norm_label": "createsapplication",
+      "source_file": "tests/CreatesApplication.php",
+      "source_location": "L7"
     },
     {
       "id": "app_console_kernel_kernel",
@@ -628,6 +550,97 @@
       "source_location": "L30"
     },
     {
+      "id": "app_http_middleware_authenticate_authenticate",
+      "label": "Authenticate",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "authenticate",
+      "source_file": "app/Http/Middleware/Authenticate.php",
+      "source_location": "L7"
+    },
+    {
+      "id": "app_http_middleware_encryptcookies_encryptcookies",
+      "label": "EncryptCookies",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "encryptcookies",
+      "source_file": "app/Http/Middleware/EncryptCookies.php",
+      "source_location": "L7"
+    },
+    {
+      "id": "app_http_middleware_preventrequestsduringmaintenance_preventrequestsduringmaintenance",
+      "label": "PreventRequestsDuringMaintenance",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "preventrequestsduringmaintenance",
+      "source_file": "app/Http/Middleware/PreventRequestsDuringMaintenance.php",
+      "source_location": "L7"
+    },
+    {
+      "id": "app_http_middleware_trimstrings_trimstrings",
+      "label": "TrimStrings",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "trimstrings",
+      "source_file": "app/Http/Middleware/TrimStrings.php",
+      "source_location": "L7"
+    },
+    {
+      "id": "app_http_middleware_trustproxies_trustproxies",
+      "label": "TrustProxies",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "trustproxies",
+      "source_file": "app/Http/Middleware/TrustProxies.php",
+      "source_location": "L8"
+    },
+    {
+      "id": "app_http_middleware_validatesignature_validatesignature",
+      "label": "ValidateSignature",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "validatesignature",
+      "source_file": "app/Http/Middleware/ValidateSignature.php",
+      "source_location": "L7"
+    },
+    {
+      "id": "app_http_middleware_verifycsrftoken_verifycsrftoken",
+      "label": "VerifyCsrfToken",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "verifycsrftoken",
+      "source_file": "app/Http/Middleware/VerifyCsrfToken.php",
+      "source_location": "L7"
+    },
+    {
       "id": "app_http_middleware_trusthosts_trusthosts",
       "label": "TrustHosts",
       "_callable": true,
@@ -654,30 +667,30 @@
       "source_location": "L8"
     },
     {
-      "id": "app_http_middleware_validatesignature_validatesignature",
-      "label": "ValidateSignature",
+      "id": "app_http_controllers_segmentcontroller_segmentcontroller",
+      "label": "SegmentController",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 56,
-      "community_name": "ValidateSignature",
+      "community": 60,
+      "community_name": "web.php",
       "file_type": "code",
-      "norm_label": "validatesignature",
-      "source_file": "app/Http/Middleware/ValidateSignature.php",
-      "source_location": "L7"
+      "norm_label": "segmentcontroller",
+      "source_file": "app/Http/Controllers/SegmentController.php",
+      "source_location": "L11"
     },
     {
-      "id": "app_http_middleware_verifycsrftoken_verifycsrftoken",
-      "label": "VerifyCsrfToken",
+      "id": "app_http_controllers_homecontroller_homecontroller",
+      "label": "HomeController",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 57,
-      "community_name": "VerifyCsrfToken",
+      "community": 8,
+      "community_name": "User",
       "file_type": "code",
-      "norm_label": "verifycsrftoken",
-      "source_file": "app/Http/Middleware/VerifyCsrfToken.php",
-      "source_location": "L7"
+      "norm_label": "homecontroller",
+      "source_file": "app/Http/Controllers/HomeController.php",
+      "source_location": "L10"
     },
     {
       "id": "app_http_controllers_usercontroller_usercontroller",
@@ -685,8 +698,8 @@
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 58,
-      "community_name": "UserController",
+      "community": 8,
+      "community_name": "User",
       "file_type": "code",
       "norm_label": "usercontroller",
       "source_file": "app/Http/Controllers/UserController.php",
@@ -706,17 +719,17 @@
       "source_location": "L10"
     },
     {
-      "id": "tests_createsapplication_createsapplication",
-      "label": "CreatesApplication",
+      "id": "database_seeders_userseeder_userseeder",
+      "label": "UserSeeder",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 8,
       "community_name": "User",
       "file_type": "code",
-      "norm_label": "createsapplication",
-      "source_file": "tests/CreatesApplication.php",
-      "source_location": "L7"
+      "norm_label": "userseeder",
+      "source_file": "database/seeders/UserSeeder.php",
+      "source_location": "L12"
     },
     {
       "id": "tests_feature_pagestest_pagestest",
@@ -730,19 +743,6 @@
       "norm_label": "pagestest",
       "source_file": "tests/Feature/PagesTest.php",
       "source_location": "L16"
-    },
-    {
-      "id": "tests_testcase_testcase",
-      "label": "TestCase",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "User",
-      "file_type": "code",
-      "norm_label": "testcase",
-      "source_file": "tests/TestCase.php",
-      "source_location": "L7"
     },
     {
       "id": "app_http_middleware_redirectifauthenticated_redirectifauthenticated",
@@ -781,78 +781,6 @@
       "norm_label": ".__construct()",
       "source_file": "app/Http/Controllers/Auth/ConfirmPasswordController.php",
       "source_location": "L36"
-    },
-    {
-      "id": "app_http_controllers_auth_logincontroller_logincontroller_construct",
-      "label": ".__construct()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": ".__construct()",
-      "source_file": "app/Http/Controllers/Auth/LoginController.php",
-      "source_location": "L37"
-    },
-    {
-      "id": "app_http_controllers_auth_logincontroller_logincontroller_login",
-      "label": ".login()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": ".login()",
-      "source_file": "app/Http/Controllers/Auth/LoginController.php",
-      "source_location": "L47"
-    },
-    {
-      "id": "app_http_controllers_auth_logincontroller_logincontroller_username",
-      "label": ".username()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": ".username()",
-      "source_file": "app/Http/Controllers/Auth/LoginController.php",
-      "source_location": "L42"
-    },
-    {
-      "id": "app_http_controllers_homecontroller_homecontroller_index",
-      "label": ".index()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": ".index()",
-      "source_file": "app/Http/Controllers/HomeController.php",
-      "source_location": "L12"
-    },
-    {
-      "id": "app_providers_routeserviceprovider_routeserviceprovider_boot",
-      "label": ".boot()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": ".boot()",
-      "source_file": "app/Providers/RouteServiceProvider.php",
-      "source_location": "L27"
-    },
-    {
-      "id": "app_providers_routeserviceprovider_routeserviceprovider_configureratelimiting",
-      "label": ".configureRateLimiting()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": ".configureratelimiting()",
-      "source_file": "app/Providers/RouteServiceProvider.php",
-      "source_location": "L42"
     },
     {
       "id": "app_scoring_tabulator_tabulator_isfinal",
@@ -1227,54 +1155,6 @@
       "source_location": "L373"
     },
     {
-      "id": "tests_unit_scoringrulestest_scoringrulestest_entries",
-      "label": ".entries()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "Tabulator",
-      "file_type": "code",
-      "norm_label": ".entries()",
-      "source_file": "tests/Unit/ScoringRulesTest.php",
-      "source_location": "L29"
-    },
-    {
-      "id": "tests_unit_scoringrulestest_scoringrulestest_test_hundredths_are_exact",
-      "label": ".test_hundredths_are_exact()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "Tabulator",
-      "file_type": "code",
-      "norm_label": ".test_hundredths_are_exact()",
-      "source_file": "tests/Unit/ScoringRulesTest.php",
-      "source_location": "L47"
-    },
-    {
-      "id": "tests_unit_scoringrulestest_scoringrulestest_test_parses_judge_entries",
-      "label": ".test_parses_judge_entries()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "Tabulator",
-      "file_type": "code",
-      "norm_label": ".test_parses_judge_entries()",
-      "source_file": "tests/Unit/ScoringRulesTest.php",
-      "source_location": "L23"
-    },
-    {
-      "id": "tests_unit_scoringrulestest_scoringrulestest_test_ties_share_a_rank_and_the_next_rank_is_skipped",
-      "label": ".test_ties_share_a_rank_and_the_next_rank_is_skipped()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "Tabulator",
-      "file_type": "code",
-      "norm_label": ".test_ties_share_a_rank_and_the_next_rank_is_skipped()",
-      "source_file": "tests/Unit/ScoringRulesTest.php",
-      "source_location": "L12"
-    },
-    {
       "id": "resources_js_app_applytheme",
       "label": "applyTheme()",
       "_callable": true,
@@ -1395,16 +1275,112 @@
       "source_location": "L79"
     },
     {
-      "id": "app_http_middleware_authenticate_authenticate_redirectto",
-      "label": ".redirectTo()",
+      "id": "app_scoring_points_points_format",
+      "label": ".format()",
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Authenticate",
+      "community_name": "Points",
       "file_type": "code",
-      "norm_label": ".redirectto()",
-      "source_file": "app/Http/Middleware/Authenticate.php",
-      "source_location": "L15"
+      "norm_label": ".format()",
+      "source_file": "app/Scoring/Points.php",
+      "source_location": "L34"
+    },
+    {
+      "id": "app_scoring_points_points_hundredths",
+      "label": ".hundredths()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Points",
+      "file_type": "code",
+      "norm_label": ".hundredths()",
+      "source_file": "app/Scoring/Points.php",
+      "source_location": "L29"
+    },
+    {
+      "id": "app_scoring_points_points_parse",
+      "label": ".parse()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Points",
+      "file_type": "code",
+      "norm_label": ".parse()",
+      "source_file": "app/Scoring/Points.php",
+      "source_location": "L11"
+    },
+    {
+      "id": "app_scoring_points_points_plain",
+      "label": ".plain()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Points",
+      "file_type": "code",
+      "norm_label": ".plain()",
+      "source_file": "app/Scoring/Points.php",
+      "source_location": "L40"
+    },
+    {
+      "id": "app_scoring_tiebreak_tiebreak_note",
+      "label": ".note()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Points",
+      "file_type": "code",
+      "norm_label": ".note()",
+      "source_file": "app/Scoring/TieBreak.php",
+      "source_location": "L113"
+    },
+    {
+      "id": "tests_unit_scoringrulestest_scoringrulestest_entries",
+      "label": ".entries()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Points",
+      "file_type": "code",
+      "norm_label": ".entries()",
+      "source_file": "tests/Unit/ScoringRulesTest.php",
+      "source_location": "L29"
+    },
+    {
+      "id": "tests_unit_scoringrulestest_scoringrulestest_test_hundredths_are_exact",
+      "label": ".test_hundredths_are_exact()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Points",
+      "file_type": "code",
+      "norm_label": ".test_hundredths_are_exact()",
+      "source_file": "tests/Unit/ScoringRulesTest.php",
+      "source_location": "L47"
+    },
+    {
+      "id": "tests_unit_scoringrulestest_scoringrulestest_test_parses_judge_entries",
+      "label": ".test_parses_judge_entries()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Points",
+      "file_type": "code",
+      "norm_label": ".test_parses_judge_entries()",
+      "source_file": "tests/Unit/ScoringRulesTest.php",
+      "source_location": "L23"
+    },
+    {
+      "id": "tests_unit_scoringrulestest_scoringrulestest_test_ties_share_a_rank_and_the_next_rank_is_skipped",
+      "label": ".test_ties_share_a_rank_and_the_next_rank_is_skipped()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Points",
+      "file_type": "code",
+      "norm_label": ".test_ties_share_a_rank_and_the_next_rank_is_skipped()",
+      "source_file": "tests/Unit/ScoringRulesTest.php",
+      "source_location": "L12"
     },
     {
       "id": "app_http_livewire_judge_scoresheet_scoresheet_candidates",
@@ -1441,54 +1417,6 @@
       "norm_label": ".showview()",
       "source_file": "app/Http/Livewire/Judge/ScoreSheet.php",
       "source_location": "L54"
-    },
-    {
-      "id": "app_scoring_points_points_format",
-      "label": ".format()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "Segment",
-      "file_type": "code",
-      "norm_label": ".format()",
-      "source_file": "app/Scoring/Points.php",
-      "source_location": "L34"
-    },
-    {
-      "id": "app_scoring_points_points_hundredths",
-      "label": ".hundredths()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "Segment",
-      "file_type": "code",
-      "norm_label": ".hundredths()",
-      "source_file": "app/Scoring/Points.php",
-      "source_location": "L29"
-    },
-    {
-      "id": "app_scoring_points_points_parse",
-      "label": ".parse()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "Segment",
-      "file_type": "code",
-      "norm_label": ".parse()",
-      "source_file": "app/Scoring/Points.php",
-      "source_location": "L11"
-    },
-    {
-      "id": "app_scoring_points_points_plain",
-      "label": ".plain()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "Segment",
-      "file_type": "code",
-      "norm_label": ".plain()",
-      "source_file": "app/Scoring/Points.php",
-      "source_location": "L40"
     },
     {
       "id": "app_scoring_scorereset_scorereset_round",
@@ -1839,18 +1767,6 @@
       "source_location": "L107"
     },
     {
-      "id": "app_scoring_tiebreak_tiebreak_note",
-      "label": ".note()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "Segment",
-      "file_type": "code",
-      "norm_label": ".note()",
-      "source_file": "app/Scoring/TieBreak.php",
-      "source_location": "L113"
-    },
-    {
       "id": "app_scoring_tiebreak_tiebreak_picks",
       "label": ".picks()",
       "_callable": true,
@@ -1980,7 +1896,7 @@
       "file_type": "code",
       "norm_label": ".rows()",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L201"
+      "source_location": "L209"
     },
     {
       "id": "tests_feature_tiebreaktest_tiebreaktest_scorefinal",
@@ -1992,7 +1908,7 @@
       "file_type": "code",
       "norm_label": ".scorefinal()",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L164"
+      "source_location": "L172"
     },
     {
       "id": "tests_feature_tiebreaktest_tiebreaktest_scoreswimwear",
@@ -2004,7 +1920,7 @@
       "file_type": "code",
       "norm_label": ".scoreswimwear()",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L181"
+      "source_location": "L189"
     },
     {
       "id": "tests_feature_tiebreaktest_tiebreaktest_setup",
@@ -2028,7 +1944,7 @@
       "file_type": "code",
       "norm_label": ".test_a_decision_can_be_cleared()",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L111"
+      "source_location": "L119"
     },
     {
       "id": "tests_feature_tiebreaktest_tiebreaktest_test_a_decision_is_dropped_when_a_score_changes_the_tie",
@@ -2040,7 +1956,7 @@
       "file_type": "code",
       "norm_label": ".test_a_decision_is_dropped_when_a_score_changes_the_tie()",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L96"
+      "source_location": "L104"
     },
     {
       "id": "tests_feature_tiebreaktest_tiebreaktest_test_a_reset_deletes_the_segments_decisions",
@@ -2052,7 +1968,7 @@
       "file_type": "code",
       "norm_label": ".test_a_reset_deletes_the_segments_decisions()",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L152"
+      "source_location": "L160"
     },
     {
       "id": "tests_feature_tiebreaktest_tiebreaktest_test_a_round_one_segment_settles_its_winner_only",
@@ -2064,7 +1980,7 @@
       "file_type": "code",
       "norm_label": ".test_a_round_one_segment_settles_its_winner_only()",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L122"
+      "source_location": "L130"
     },
     {
       "id": "tests_feature_tiebreaktest_tiebreaktest_test_a_three_way_tie_needs_a_different_candidate_for_each_place",
@@ -2076,7 +1992,7 @@
       "file_type": "code",
       "norm_label": ".test_a_three_way_tie_needs_a_different_candidate_for_each_place()",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L78"
+      "source_location": "L86"
     },
     {
       "id": "tests_feature_tiebreaktest_tiebreaktest_test_a_tie_cant_be_settled_while_judges_are_still_scoring",
@@ -2100,7 +2016,7 @@
       "file_type": "code",
       "norm_label": ".test_casual_wear_has_no_tie_section()",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L147"
+      "source_location": "L155"
     },
     {
       "id": "tests_feature_tiebreaktest_tiebreaktest_test_the_board_orders_a_round_two_tie_once_every_judge_has_locked_in",
@@ -2415,6 +2331,18 @@
       "source_location": "L32"
     },
     {
+      "id": "app_http_controllers_resultscontroller_resultscontroller_savefinalists",
+      "label": ".saveFinalists()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "ResultsController",
+      "file_type": "code",
+      "norm_label": ".savefinalists()",
+      "source_file": "app/Http/Controllers/ResultsController.php",
+      "source_location": "L39"
+    },
+    {
       "id": "app_http_controllers_resultscontroller_resultscontroller_segment",
       "label": ".segment()",
       "_callable": true,
@@ -2619,18 +2547,6 @@
       "source_location": "L68"
     },
     {
-      "id": "app_http_controllers_resultscontroller_resultscontroller_savefinalists",
-      "label": ".saveFinalists()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 34,
-      "community_name": "Score",
-      "file_type": "code",
-      "norm_label": ".savefinalists()",
-      "source_file": "app/Http/Controllers/ResultsController.php",
-      "source_location": "L39"
-    },
-    {
       "id": "app_http_controllers_scoreresetcontroller_scoreresetcontroller_criterion",
       "label": ".criterion()",
       "_callable": true,
@@ -2701,42 +2617,6 @@
       "norm_label": ".segment()",
       "source_file": "app/Http/Controllers/ScoreResetController.php",
       "source_location": "L58"
-    },
-    {
-      "id": "app_http_controllers_segmentcontroller_segmentcontroller_close",
-      "label": ".close()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 34,
-      "community_name": "Score",
-      "file_type": "code",
-      "norm_label": ".close()",
-      "source_file": "app/Http/Controllers/SegmentController.php",
-      "source_location": "L28"
-    },
-    {
-      "id": "app_http_controllers_segmentcontroller_segmentcontroller_open",
-      "label": ".open()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 34,
-      "community_name": "Score",
-      "file_type": "code",
-      "norm_label": ".open()",
-      "source_file": "app/Http/Controllers/SegmentController.php",
-      "source_location": "L13"
-    },
-    {
-      "id": "app_http_controllers_segmentcontroller_segmentcontroller_unlock",
-      "label": ".unlock()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 34,
-      "community_name": "Score",
-      "file_type": "code",
-      "norm_label": ".unlock()",
-      "source_file": "app/Http/Controllers/SegmentController.php",
-      "source_location": "L38"
     },
     {
       "id": "app_http_livewire_judge_scoresheet_scoresheet_candidateids",
@@ -3183,6 +3063,66 @@
       "source_location": "L79"
     },
     {
+      "id": "app_http_controllers_auth_logincontroller_logincontroller_construct",
+      "label": ".__construct()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "LoginController",
+      "file_type": "code",
+      "norm_label": ".__construct()",
+      "source_file": "app/Http/Controllers/Auth/LoginController.php",
+      "source_location": "L37"
+    },
+    {
+      "id": "app_http_controllers_auth_logincontroller_logincontroller_login",
+      "label": ".login()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "LoginController",
+      "file_type": "code",
+      "norm_label": ".login()",
+      "source_file": "app/Http/Controllers/Auth/LoginController.php",
+      "source_location": "L47"
+    },
+    {
+      "id": "app_http_controllers_auth_logincontroller_logincontroller_username",
+      "label": ".username()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "LoginController",
+      "file_type": "code",
+      "norm_label": ".username()",
+      "source_file": "app/Http/Controllers/Auth/LoginController.php",
+      "source_location": "L42"
+    },
+    {
+      "id": "app_providers_routeserviceprovider_routeserviceprovider_boot",
+      "label": ".boot()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "LoginController",
+      "file_type": "code",
+      "norm_label": ".boot()",
+      "source_file": "app/Providers/RouteServiceProvider.php",
+      "source_location": "L27"
+    },
+    {
+      "id": "app_providers_routeserviceprovider_routeserviceprovider_configureratelimiting",
+      "label": ".configureRateLimiting()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "LoginController",
+      "file_type": "code",
+      "norm_label": ".configureratelimiting()",
+      "source_file": "app/Providers/RouteServiceProvider.php",
+      "source_location": "L42"
+    },
+    {
       "id": "database_factories_userfactory_userfactory_definition",
       "label": ".definition()",
       "_callable": true,
@@ -3217,6 +3157,30 @@
       "norm_label": ".shoulddiscoverevents()",
       "source_file": "app/Providers/EventServiceProvider.php",
       "source_location": "L38"
+    },
+    {
+      "id": "database_seeders_candidateseeder_candidateseeder_run",
+      "label": ".run()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 40,
+      "community_name": "Illuminate\\Database\\Seeder",
+      "file_type": "code",
+      "norm_label": ".run()",
+      "source_file": "database/seeders/CandidateSeeder.php",
+      "source_location": "L23"
+    },
+    {
+      "id": "database_seeders_databaseseeder_databaseseeder_run",
+      "label": ".run()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 40,
+      "community_name": "Illuminate\\Database\\Seeder",
+      "file_type": "code",
+      "norm_label": ".run()",
+      "source_file": "database/seeders/DatabaseSeeder.php",
+      "source_location": "L9"
     },
     {
       "id": "app_http_controllers_candidatecontroller_candidatecontroller_create",
@@ -3327,39 +3291,15 @@
       "source_location": "L82"
     },
     {
-      "id": "database_seeders_candidateseeder_candidateseeder_run",
-      "label": ".run()",
+      "id": "tests_createsapplication_createsapplication_createapplication",
+      "label": ".createApplication()",
       "_callable": true,
       "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
+      "community": 42,
+      "community_name": "CreatesApplication",
       "file_type": "code",
-      "norm_label": ".run()",
-      "source_file": "database/seeders/CandidateSeeder.php",
-      "source_location": "L23"
-    },
-    {
-      "id": "database_seeders_databaseseeder_databaseseeder_run",
-      "label": ".run()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": ".run()",
-      "source_file": "database/seeders/DatabaseSeeder.php",
-      "source_location": "L9"
-    },
-    {
-      "id": "database_seeders_userseeder_userseeder_run",
-      "label": ".run()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": ".run()",
-      "source_file": "database/seeders/UserSeeder.php",
+      "norm_label": ".createapplication()",
+      "source_file": "tests/CreatesApplication.php",
       "source_location": "L14"
     },
     {
@@ -3411,18 +3351,6 @@
       "source_location": "L29"
     },
     {
-      "id": "app_models_candidate_candidate_scopedivision",
-      "label": ".scopeDivision()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 45,
-      "community_name": "Candidate",
-      "file_type": "code",
-      "norm_label": ".scopedivision()",
-      "source_file": "app/Models/Candidate.php",
-      "source_location": "L24"
-    },
-    {
       "id": "app_models_candidate_candidate_scores",
       "label": ".scores()",
       "_callable": true,
@@ -3447,18 +3375,6 @@
       "source_location": "L35"
     },
     {
-      "id": "app_models_user_user_scopeonpanel",
-      "label": ".scopeOnPanel()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 45,
-      "community_name": "Candidate",
-      "file_type": "code",
-      "norm_label": ".scopeonpanel()",
-      "source_file": "app/Models/User.php",
-      "source_location": "L35"
-    },
-    {
       "id": "tests_feature_pagestest_pagestest_test_a_candidates_college_or_university_is_saved_and_shown",
       "label": ".test_a_candidates_college_or_university_is_saved_and_shown()",
       "_callable": true,
@@ -3469,18 +3385,6 @@
       "norm_label": ".test_a_candidates_college_or_university_is_saved_and_shown()",
       "source_file": "tests/Feature/PagesTest.php",
       "source_location": "L298"
-    },
-    {
-      "id": "tests_feature_pagestest_pagestest_test_saving_finalists_replaces_the_previous_set",
-      "label": ".test_saving_finalists_replaces_the_previous_set()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 45,
-      "community_name": "Candidate",
-      "file_type": "code",
-      "norm_label": ".test_saving_finalists_replaces_the_previous_set()",
-      "source_file": "tests/Feature/PagesTest.php",
-      "source_location": "L141"
     },
     {
       "id": "tests_feature_pagestest_pagestest_test_the_seeder_gives_each_school_one_candidate_per_division",
@@ -3831,6 +3735,18 @@
       "source_location": "L115"
     },
     {
+      "id": "app_http_middleware_authenticate_authenticate_redirectto",
+      "label": ".redirectTo()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": ".redirectto()",
+      "source_file": "app/Http/Middleware/Authenticate.php",
+      "source_location": "L15"
+    },
+    {
       "id": "app_http_middleware_trusthosts_trusthosts_hosts",
       "label": ".hosts()",
       "_callable": true,
@@ -3855,12 +3771,60 @@
       "source_location": "L24"
     },
     {
+      "id": "app_http_controllers_segmentcontroller_segmentcontroller_close",
+      "label": ".close()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 60,
+      "community_name": "web.php",
+      "file_type": "code",
+      "norm_label": ".close()",
+      "source_file": "app/Http/Controllers/SegmentController.php",
+      "source_location": "L28"
+    },
+    {
+      "id": "app_http_controllers_segmentcontroller_segmentcontroller_open",
+      "label": ".open()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 60,
+      "community_name": "web.php",
+      "file_type": "code",
+      "norm_label": ".open()",
+      "source_file": "app/Http/Controllers/SegmentController.php",
+      "source_location": "L13"
+    },
+    {
+      "id": "app_http_controllers_segmentcontroller_segmentcontroller_unlock",
+      "label": ".unlock()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 60,
+      "community_name": "web.php",
+      "file_type": "code",
+      "norm_label": ".unlock()",
+      "source_file": "app/Http/Controllers/SegmentController.php",
+      "source_location": "L38"
+    },
+    {
+      "id": "app_http_controllers_homecontroller_homecontroller_index",
+      "label": ".index()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "User",
+      "file_type": "code",
+      "norm_label": ".index()",
+      "source_file": "app/Http/Controllers/HomeController.php",
+      "source_location": "L12"
+    },
+    {
       "id": "app_http_controllers_usercontroller_usercontroller_create",
       "label": ".create()",
       "_callable": true,
       "_origin": "ast",
-      "community": 58,
-      "community_name": "UserController",
+      "community": 8,
+      "community_name": "User",
       "file_type": "code",
       "norm_label": ".create()",
       "source_file": "app/Http/Controllers/UserController.php",
@@ -3871,8 +3835,8 @@
       "label": ".edit()",
       "_callable": true,
       "_origin": "ast",
-      "community": 58,
-      "community_name": "UserController",
+      "community": 8,
+      "community_name": "User",
       "file_type": "code",
       "norm_label": ".edit()",
       "source_file": "app/Http/Controllers/UserController.php",
@@ -3883,8 +3847,8 @@
       "label": ".index()",
       "_callable": true,
       "_origin": "ast",
-      "community": 58,
-      "community_name": "UserController",
+      "community": 8,
+      "community_name": "User",
       "file_type": "code",
       "norm_label": ".index()",
       "source_file": "app/Http/Controllers/UserController.php",
@@ -3895,8 +3859,8 @@
       "label": ".store()",
       "_callable": true,
       "_origin": "ast",
-      "community": 58,
-      "community_name": "UserController",
+      "community": 8,
+      "community_name": "User",
       "file_type": "code",
       "norm_label": ".store()",
       "source_file": "app/Http/Controllers/UserController.php",
@@ -3907,8 +3871,8 @@
       "label": ".update()",
       "_callable": true,
       "_origin": "ast",
-      "community": 58,
-      "community_name": "UserController",
+      "community": 8,
+      "community_name": "User",
       "file_type": "code",
       "norm_label": ".update()",
       "source_file": "app/Http/Controllers/UserController.php",
@@ -3919,12 +3883,24 @@
       "label": ".validated()",
       "_callable": true,
       "_origin": "ast",
-      "community": 58,
-      "community_name": "UserController",
+      "community": 8,
+      "community_name": "User",
       "file_type": "code",
       "norm_label": ".validated()",
       "source_file": "app/Http/Controllers/UserController.php",
       "source_location": "L73"
+    },
+    {
+      "id": "app_models_candidate_candidate_scopedivision",
+      "label": ".scopeDivision()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "User",
+      "file_type": "code",
+      "norm_label": ".scopedivision()",
+      "source_file": "app/Models/Candidate.php",
+      "source_location": "L24"
     },
     {
       "id": "app_models_user_user_isjudge",
@@ -3939,15 +3915,27 @@
       "source_location": "L27"
     },
     {
-      "id": "tests_createsapplication_createsapplication_createapplication",
-      "label": ".createApplication()",
+      "id": "app_models_user_user_scopeonpanel",
+      "label": ".scopeOnPanel()",
       "_callable": true,
       "_origin": "ast",
       "community": 8,
       "community_name": "User",
       "file_type": "code",
-      "norm_label": ".createapplication()",
-      "source_file": "tests/CreatesApplication.php",
+      "norm_label": ".scopeonpanel()",
+      "source_file": "app/Models/User.php",
+      "source_location": "L35"
+    },
+    {
+      "id": "database_seeders_userseeder_userseeder_run",
+      "label": ".run()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "User",
+      "file_type": "code",
+      "norm_label": ".run()",
+      "source_file": "database/seeders/UserSeeder.php",
       "source_location": "L14"
     },
     {
@@ -4203,6 +4191,18 @@
       "source_location": "L424"
     },
     {
+      "id": "tests_feature_pagestest_pagestest_test_saving_finalists_replaces_the_previous_set",
+      "label": ".test_saving_finalists_replaces_the_previous_set()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "User",
+      "file_type": "code",
+      "norm_label": ".test_saving_finalists_replaces_the_previous_set()",
+      "source_file": "tests/Feature/PagesTest.php",
+      "source_location": "L141"
+    },
+    {
       "id": "tests_feature_pagestest_pagestest_test_saving_finalists_who_are_all_scored_keeps_round_two_locks",
       "label": ".test_saving_finalists_who_are_all_scored_keeps_round_two_locks()",
       "_callable": true,
@@ -4310,17 +4310,6 @@
       "source_location": "L1"
     },
     {
-      "id": "app_http_controllers_auth_logincontroller",
-      "label": "LoginController.php",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": "logincontroller.php",
-      "source_file": "app/Http/Controllers/Auth/LoginController.php",
-      "source_location": "L1"
-    },
-    {
       "id": "app_http_controllers_controller",
       "label": "Controller.php",
       "_origin": "ast",
@@ -4332,17 +4321,6 @@
       "source_location": "L1"
     },
     {
-      "id": "app_http_controllers_homecontroller",
-      "label": "HomeController.php",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": "homecontroller.php",
-      "source_file": "app/Http/Controllers/HomeController.php",
-      "source_location": "L1"
-    },
-    {
       "id": "illuminate_foundation_auth_access_authorizesrequests",
       "label": "Illuminate\\Foundation\\Auth\\Access\\AuthorizesRequests",
       "_origin": "ast",
@@ -4350,17 +4328,6 @@
       "community_name": "Controller",
       "file_type": "code",
       "norm_label": "illuminate\\foundation\\auth\\access\\authorizesrequests",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "illuminate_foundation_auth_authenticatesusers",
-      "label": "Illuminate\\Foundation\\Auth\\AuthenticatesUsers",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": "illuminate\\foundation\\auth\\authenticatesusers",
       "source_file": "",
       "source_location": ""
     },
@@ -4383,17 +4350,6 @@
       "community_name": "Controller",
       "file_type": "code",
       "norm_label": "illuminate\\foundation\\bus\\dispatchesjobs",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "illuminate_foundation_support_providers_routeserviceprovider",
-      "label": "Illuminate\\Foundation\\Support\\Providers\\RouteServiceProvider",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Controller",
-      "file_type": "code",
-      "norm_label": "illuminate\\foundation\\support\\providers\\routeserviceprovider",
       "source_file": "",
       "source_location": ""
     },
@@ -4508,36 +4464,14 @@
       "source_location": null
     },
     {
-      "id": "phpunit_framework_attributes_dataprovider",
-      "label": "PHPUnit\\Framework\\Attributes\\DataProvider",
+      "id": "tests_feature_tabulatortest",
+      "label": "TabulatorTest.php",
       "_origin": "ast",
       "community": 11,
       "community_name": "Tabulator",
       "file_type": "code",
-      "norm_label": "phpunit\\framework\\attributes\\dataprovider",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "phpunit_framework_testcase",
-      "label": "PHPUnit\\Framework\\TestCase",
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "Tabulator",
-      "file_type": "code",
-      "norm_label": "phpunit\\framework\\testcase",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "tests_unit_scoringrulestest",
-      "label": "ScoringRulesTest.php",
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "Tabulator",
-      "file_type": "code",
-      "norm_label": "scoringrulestest.php",
-      "source_file": "tests/Unit/ScoringRulesTest.php",
+      "norm_label": "tabulatortest.php",
+      "source_file": "tests/Feature/TabulatorTest.php",
       "source_location": "L1"
     },
     {
@@ -4739,26 +4673,48 @@
       "source_location": "L1"
     },
     {
-      "id": "app_http_middleware_authenticate",
-      "label": "Authenticate.php",
+      "id": "app_scoring_points",
+      "label": "Points.php",
       "_origin": "ast",
       "community": 14,
-      "community_name": "Authenticate",
+      "community_name": "Points",
       "file_type": "code",
-      "norm_label": "authenticate.php",
-      "source_file": "app/Http/Middleware/Authenticate.php",
+      "norm_label": "points.php",
+      "source_file": "app/Scoring/Points.php",
       "source_location": "L1"
     },
     {
-      "id": "illuminate_auth_middleware_authenticate",
-      "label": "Illuminate\\Auth\\Middleware\\Authenticate",
+      "id": "phpunit_framework_attributes_dataprovider",
+      "label": "PHPUnit\\Framework\\Attributes\\DataProvider",
       "_origin": "ast",
       "community": 14,
-      "community_name": "Authenticate",
+      "community_name": "Points",
       "file_type": "code",
-      "norm_label": "illuminate\\auth\\middleware\\authenticate",
+      "norm_label": "phpunit\\framework\\attributes\\dataprovider",
       "source_file": "",
       "source_location": ""
+    },
+    {
+      "id": "phpunit_framework_testcase",
+      "label": "PHPUnit\\Framework\\TestCase",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Points",
+      "file_type": "code",
+      "norm_label": "phpunit\\framework\\testcase",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "tests_unit_scoringrulestest",
+      "label": "ScoringRulesTest.php",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Points",
+      "file_type": "code",
+      "norm_label": "scoringrulestest.php",
+      "source_file": "tests/Unit/ScoringRulesTest.php",
+      "source_location": "L1"
     },
     {
       "id": "config_mail",
@@ -5562,17 +5518,6 @@
       "source_location": "L3"
     },
     {
-      "id": "app_scoring_points",
-      "label": "Points.php",
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "Segment",
-      "file_type": "code",
-      "norm_label": "points.php",
-      "source_file": "app/Scoring/Points.php",
-      "source_location": "L1"
-    },
-    {
       "id": "app_scoring_tiebreak",
       "label": "TieBreak.php",
       "_origin": "ast",
@@ -6343,6 +6288,28 @@
       "source_location": ""
     },
     {
+      "id": "illuminate_foundation_testing_refreshdatabase",
+      "label": "Illuminate\\Foundation\\Testing\\RefreshDatabase",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Score",
+      "file_type": "code",
+      "norm_label": "illuminate\\foundation\\testing\\refreshdatabase",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "illuminate_foundation_testing_testcase",
+      "label": "Illuminate\\Foundation\\Testing\\TestCase",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Score",
+      "file_type": "code",
+      "norm_label": "illuminate\\foundation\\testing\\testcase",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "illuminate_support_facades_cache",
       "label": "Illuminate\\Support\\Facades\\Cache",
       "_origin": "ast",
@@ -6398,6 +6365,39 @@
       "source_location": ""
     },
     {
+      "id": "livewire_livewire",
+      "label": "Livewire\\Livewire",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Score",
+      "file_type": "code",
+      "norm_label": "livewire\\livewire",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "tests_feature_announcementtest",
+      "label": "AnnouncementTest.php",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Score",
+      "file_type": "code",
+      "norm_label": "announcementtest.php",
+      "source_file": "tests/Feature/AnnouncementTest.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_feature_pagestest",
+      "label": "PagesTest.php",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Score",
+      "file_type": "code",
+      "norm_label": "pagestest.php",
+      "source_file": "tests/Feature/PagesTest.php",
+      "source_location": "L1"
+    },
+    {
       "id": "tests_feature_scoreresettest",
       "label": "ScoreResetTest.php",
       "_origin": "ast",
@@ -6409,24 +6409,68 @@
       "source_location": "L1"
     },
     {
-      "id": "app_http_middleware_encryptcookies",
-      "label": "EncryptCookies.php",
+      "id": "tests_feature_scoresheettest",
+      "label": "ScoreSheetTest.php",
       "_origin": "ast",
-      "community": 35,
-      "community_name": "EncryptCookies",
+      "community": 34,
+      "community_name": "Score",
       "file_type": "code",
-      "norm_label": "encryptcookies.php",
-      "source_file": "app/Http/Middleware/EncryptCookies.php",
+      "norm_label": "scoresheettest.php",
+      "source_file": "tests/Feature/ScoreSheetTest.php",
       "source_location": "L1"
     },
     {
-      "id": "illuminate_cookie_middleware_encryptcookies",
-      "label": "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "id": "tests_feature_tiebreaktest",
+      "label": "TieBreakTest.php",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Score",
+      "file_type": "code",
+      "norm_label": "tiebreaktest.php",
+      "source_file": "tests/Feature/TieBreakTest.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_testcase",
+      "label": "TestCase.php",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Score",
+      "file_type": "code",
+      "norm_label": "testcase.php",
+      "source_file": "tests/TestCase.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_http_controllers_auth_logincontroller",
+      "label": "LoginController.php",
       "_origin": "ast",
       "community": 35,
-      "community_name": "EncryptCookies",
+      "community_name": "LoginController",
       "file_type": "code",
-      "norm_label": "illuminate\\cookie\\middleware\\encryptcookies",
+      "norm_label": "logincontroller.php",
+      "source_file": "app/Http/Controllers/Auth/LoginController.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "illuminate_foundation_auth_authenticatesusers",
+      "label": "Illuminate\\Foundation\\Auth\\AuthenticatesUsers",
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "LoginController",
+      "file_type": "code",
+      "norm_label": "illuminate\\foundation\\auth\\authenticatesusers",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "illuminate_foundation_support_providers_routeserviceprovider",
+      "label": "Illuminate\\Foundation\\Support\\Providers\\RouteServiceProvider",
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "LoginController",
+      "file_type": "code",
+      "norm_label": "illuminate\\foundation\\support\\providers\\routeserviceprovider",
       "source_file": "",
       "source_location": ""
     },
@@ -6519,26 +6563,81 @@
       "source_location": null
     },
     {
-      "id": "app_http_middleware_preventrequestsduringmaintenance",
-      "label": "PreventRequestsDuringMaintenance.php",
+      "id": "app_http_controllers_candidatecontroller",
+      "label": "CandidateController.php",
       "_origin": "ast",
       "community": 38,
-      "community_name": "PreventRequestsDuringMaintenance",
+      "community_name": "CandidateController.php",
       "file_type": "code",
-      "norm_label": "preventrequestsduringmaintenance.php",
-      "source_file": "app/Http/Middleware/PreventRequestsDuringMaintenance.php",
+      "norm_label": "candidatecontroller.php",
+      "source_file": "app/Http/Controllers/CandidateController.php",
       "source_location": "L1"
     },
     {
-      "id": "illuminate_foundation_http_middleware_preventrequestsduringmaintenance",
-      "label": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance",
+      "id": "illuminate_foundation_inspiring",
+      "label": "Illuminate\\Foundation\\Inspiring",
       "_origin": "ast",
       "community": 38,
-      "community_name": "PreventRequestsDuringMaintenance",
+      "community_name": "CandidateController.php",
       "file_type": "code",
-      "norm_label": "illuminate\\foundation\\http\\middleware\\preventrequestsduringmaintenance",
+      "norm_label": "illuminate\\foundation\\inspiring",
       "source_file": "",
       "source_location": ""
+    },
+    {
+      "id": "illuminate_http_uploadedfile",
+      "label": "Illuminate\\Http\\UploadedFile",
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "CandidateController.php",
+      "file_type": "code",
+      "norm_label": "illuminate\\http\\uploadedfile",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "illuminate_support_facades_artisan",
+      "label": "Illuminate\\Support\\Facades\\Artisan",
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "CandidateController.php",
+      "file_type": "code",
+      "norm_label": "illuminate\\support\\facades\\artisan",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "illuminate_support_facades_file",
+      "label": "Illuminate\\Support\\Facades\\File",
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "CandidateController.php",
+      "file_type": "code",
+      "norm_label": "illuminate\\support\\facades\\file",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "illuminate_validation_validationexception",
+      "label": "Illuminate\\Validation\\ValidationException",
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "CandidateController.php",
+      "file_type": "code",
+      "norm_label": "illuminate\\validation\\validationexception",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "routes_console",
+      "label": "console.php",
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "CandidateController.php",
+      "file_type": "code",
+      "norm_label": "console.php",
+      "source_file": "routes/console.php",
+      "source_location": "L1"
     },
     {
       "id": "app_providers_eventserviceprovider",
@@ -6629,55 +6728,11 @@
       "source_location": null
     },
     {
-      "id": "app_http_middleware_trimstrings",
-      "label": "TrimStrings.php",
-      "_origin": "ast",
-      "community": 40,
-      "community_name": "TrimStrings",
-      "file_type": "code",
-      "norm_label": "trimstrings.php",
-      "source_file": "app/Http/Middleware/TrimStrings.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "illuminate_foundation_http_middleware_trimstrings",
-      "label": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings",
-      "_origin": "ast",
-      "community": 40,
-      "community_name": "TrimStrings",
-      "file_type": "code",
-      "norm_label": "illuminate\\foundation\\http\\middleware\\trimstrings",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "app_http_controllers_candidatecontroller",
-      "label": "CandidateController.php",
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "candidatecontroller.php",
-      "source_file": "app/Http/Controllers/CandidateController.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "app_http_controllers_usercontroller",
-      "label": "UserController.php",
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "usercontroller.php",
-      "source_file": "app/Http/Controllers/UserController.php",
-      "source_location": "L1"
-    },
-    {
       "id": "database_seeders_candidateseeder",
       "label": "CandidateSeeder.php",
       "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
+      "community": 40,
+      "community_name": "Illuminate\\Database\\Seeder",
       "file_type": "code",
       "norm_label": "candidateseeder.php",
       "source_file": "database/seeders/CandidateSeeder.php",
@@ -6687,122 +6742,23 @@
       "id": "database_seeders_databaseseeder",
       "label": "DatabaseSeeder.php",
       "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
+      "community": 40,
+      "community_name": "Illuminate\\Database\\Seeder",
       "file_type": "code",
       "norm_label": "databaseseeder.php",
       "source_file": "database/seeders/DatabaseSeeder.php",
       "source_location": "L1"
     },
     {
-      "id": "database_seeders_userseeder",
-      "label": "UserSeeder.php",
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "userseeder.php",
-      "source_file": "database/seeders/UserSeeder.php",
-      "source_location": "L1"
-    },
-    {
       "id": "illuminate_database_seeder",
       "label": "Illuminate\\Database\\Seeder",
       "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
+      "community": 40,
+      "community_name": "Illuminate\\Database\\Seeder",
       "file_type": "code",
       "norm_label": "illuminate\\database\\seeder",
       "source_file": "",
       "source_location": ""
-    },
-    {
-      "id": "illuminate_foundation_inspiring",
-      "label": "Illuminate\\Foundation\\Inspiring",
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "illuminate\\foundation\\inspiring",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "illuminate_http_uploadedfile",
-      "label": "Illuminate\\Http\\UploadedFile",
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "illuminate\\http\\uploadedfile",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "illuminate_support_facades_artisan",
-      "label": "Illuminate\\Support\\Facades\\Artisan",
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "illuminate\\support\\facades\\artisan",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "illuminate_support_facades_file",
-      "label": "Illuminate\\Support\\Facades\\File",
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "illuminate\\support\\facades\\file",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "illuminate_support_facades_hash",
-      "label": "Illuminate\\Support\\Facades\\Hash",
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "illuminate\\support\\facades\\hash",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "illuminate_validation_rule",
-      "label": "Illuminate\\Validation\\Rule",
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "illuminate\\validation\\rule",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "illuminate_validation_validationexception",
-      "label": "Illuminate\\Validation\\ValidationException",
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "illuminate\\validation\\validationexception",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "routes_console",
-      "label": "console.php",
-      "_origin": "ast",
-      "community": 41,
-      "community_name": "CandidateController",
-      "file_type": "code",
-      "norm_label": "console.php",
-      "source_file": "routes/console.php",
-      "source_location": "L1"
     },
     {
       "id": "uploadedfile",
@@ -6816,26 +6772,26 @@
       "source_location": ""
     },
     {
-      "id": "app_http_middleware_trustproxies",
-      "label": "TrustProxies.php",
+      "id": "illuminate_contracts_console_kernel",
+      "label": "Illuminate\\Contracts\\Console\\Kernel",
       "_origin": "ast",
       "community": 42,
-      "community_name": "TrustProxies",
+      "community_name": "CreatesApplication",
       "file_type": "code",
-      "norm_label": "trustproxies.php",
-      "source_file": "app/Http/Middleware/TrustProxies.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "illuminate_http_middleware_trustproxies",
-      "label": "Illuminate\\Http\\Middleware\\TrustProxies",
-      "_origin": "ast",
-      "community": 42,
-      "community_name": "TrustProxies",
-      "file_type": "code",
-      "norm_label": "illuminate\\http\\middleware\\trustproxies",
+      "norm_label": "illuminate\\contracts\\console\\kernel",
       "source_file": "",
       "source_location": ""
+    },
+    {
+      "id": "tests_createsapplication",
+      "label": "CreatesApplication.php",
+      "_origin": "ast",
+      "community": 42,
+      "community_name": "CreatesApplication",
+      "file_type": "code",
+      "norm_label": "createsapplication.php",
+      "source_file": "tests/CreatesApplication.php",
+      "source_location": "L1"
     },
     {
       "id": "app_console_kernel",
@@ -6913,17 +6869,6 @@
       "norm_label": "candidate.php",
       "source_file": "app/Models/Candidate.php",
       "source_location": "L1"
-    },
-    {
-      "id": "illuminate_database_eloquent_builder",
-      "label": "Illuminate\\Database\\Eloquent\\Builder",
-      "_origin": "ast",
-      "community": 45,
-      "community_name": "Candidate",
-      "file_type": "code",
-      "norm_label": "illuminate\\database\\eloquent\\builder",
-      "source_file": "",
-      "source_location": ""
     },
     {
       "id": "illuminate_database_eloquent_relations_hasmany",
@@ -7223,6 +7168,94 @@
       "source_location": "L1"
     },
     {
+      "id": "app_http_middleware_authenticate",
+      "label": "Authenticate.php",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "authenticate.php",
+      "source_file": "app/Http/Middleware/Authenticate.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_http_middleware_encryptcookies",
+      "label": "EncryptCookies.php",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "encryptcookies.php",
+      "source_file": "app/Http/Middleware/EncryptCookies.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_http_middleware_preventrequestsduringmaintenance",
+      "label": "PreventRequestsDuringMaintenance.php",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "preventrequestsduringmaintenance.php",
+      "source_file": "app/Http/Middleware/PreventRequestsDuringMaintenance.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_http_middleware_trimstrings",
+      "label": "TrimStrings.php",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "trimstrings.php",
+      "source_file": "app/Http/Middleware/TrimStrings.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_http_middleware_trustproxies",
+      "label": "TrustProxies.php",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "trustproxies.php",
+      "source_file": "app/Http/Middleware/TrustProxies.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_http_middleware_validatesignature",
+      "label": "ValidateSignature.php",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "validatesignature.php",
+      "source_file": "app/Http/Middleware/ValidateSignature.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_http_middleware_verifycsrftoken",
+      "label": "VerifyCsrfToken.php",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "verifycsrftoken.php",
+      "source_file": "app/Http/Middleware/VerifyCsrfToken.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "illuminate_auth_middleware_authenticate",
+      "label": "Illuminate\\Auth\\Middleware\\Authenticate",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "illuminate\\auth\\middleware\\authenticate",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "illuminate_auth_middleware_authenticatewithbasicauth",
       "label": "Illuminate\\Auth\\Middleware\\AuthenticateWithBasicAuth",
       "_origin": "ast",
@@ -7278,6 +7311,17 @@
       "source_location": ""
     },
     {
+      "id": "illuminate_cookie_middleware_encryptcookies",
+      "label": "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "illuminate\\cookie\\middleware\\encryptcookies",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "illuminate_foundation_http_kernel",
       "label": "Illuminate\\Foundation\\Http\\Kernel",
       "_origin": "ast",
@@ -7300,6 +7344,28 @@
       "source_location": ""
     },
     {
+      "id": "illuminate_foundation_http_middleware_preventrequestsduringmaintenance",
+      "label": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "illuminate\\foundation\\http\\middleware\\preventrequestsduringmaintenance",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "illuminate_foundation_http_middleware_trimstrings",
+      "label": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "illuminate\\foundation\\http\\middleware\\trimstrings",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "illuminate_foundation_http_middleware_validatepostsize",
       "label": "Illuminate\\Foundation\\Http\\Middleware\\ValidatePostSize",
       "_origin": "ast",
@@ -7307,6 +7373,17 @@
       "community_name": "Http/Kernel.php",
       "file_type": "code",
       "norm_label": "illuminate\\foundation\\http\\middleware\\validatepostsize",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "illuminate_foundation_http_middleware_verifycsrftoken",
+      "label": "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "illuminate\\foundation\\http\\middleware\\verifycsrftoken",
       "source_file": "",
       "source_location": ""
     },
@@ -7333,6 +7410,17 @@
       "source_location": ""
     },
     {
+      "id": "illuminate_http_middleware_trustproxies",
+      "label": "Illuminate\\Http\\Middleware\\TrustProxies",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "illuminate\\http\\middleware\\trustproxies",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "illuminate_routing_middleware_substitutebindings",
       "label": "Illuminate\\Routing\\Middleware\\SubstituteBindings",
       "_origin": "ast",
@@ -7351,6 +7439,17 @@
       "community_name": "Http/Kernel.php",
       "file_type": "code",
       "norm_label": "illuminate\\routing\\middleware\\throttlerequests",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "illuminate_routing_middleware_validatesignature",
+      "label": "Illuminate\\Routing\\Middleware\\ValidateSignature",
+      "_origin": "ast",
+      "community": 50,
+      "community_name": "Http/Kernel.php",
+      "file_type": "code",
+      "norm_label": "illuminate\\routing\\middleware\\validatesignature",
       "source_file": "",
       "source_location": ""
     },
@@ -7496,50 +7595,6 @@
       "norm_label": "pagination.php",
       "source_file": "lang/en/pagination.php",
       "source_location": "L1"
-    },
-    {
-      "id": "app_http_middleware_validatesignature",
-      "label": "ValidateSignature.php",
-      "_origin": "ast",
-      "community": 56,
-      "community_name": "ValidateSignature",
-      "file_type": "code",
-      "norm_label": "validatesignature.php",
-      "source_file": "app/Http/Middleware/ValidateSignature.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "illuminate_routing_middleware_validatesignature",
-      "label": "Illuminate\\Routing\\Middleware\\ValidateSignature",
-      "_origin": "ast",
-      "community": 56,
-      "community_name": "ValidateSignature",
-      "file_type": "code",
-      "norm_label": "illuminate\\routing\\middleware\\validatesignature",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "app_http_middleware_verifycsrftoken",
-      "label": "VerifyCsrfToken.php",
-      "_origin": "ast",
-      "community": 57,
-      "community_name": "VerifyCsrfToken",
-      "file_type": "code",
-      "norm_label": "verifycsrftoken.php",
-      "source_file": "app/Http/Middleware/VerifyCsrfToken.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "illuminate_foundation_http_middleware_verifycsrftoken",
-      "label": "Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken",
-      "_origin": "ast",
-      "community": 57,
-      "community_name": "VerifyCsrfToken",
-      "file_type": "code",
-      "norm_label": "illuminate\\foundation\\http\\middleware\\verifycsrftoken",
-      "source_file": "",
-      "source_location": ""
     },
     {
       "id": "resources_views_admin_results_settle_ties_blade",
@@ -7718,6 +7773,28 @@
       "source_location": null
     },
     {
+      "id": "app_http_controllers_homecontroller",
+      "label": "HomeController.php",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "User",
+      "file_type": "code",
+      "norm_label": "homecontroller.php",
+      "source_file": "app/Http/Controllers/HomeController.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "app_http_controllers_usercontroller",
+      "label": "UserController.php",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "User",
+      "file_type": "code",
+      "norm_label": "usercontroller.php",
+      "source_file": "app/Http/Controllers/UserController.php",
+      "source_location": "L1"
+    },
+    {
       "id": "app_models_user",
       "label": "User.php",
       "_origin": "ast",
@@ -7729,13 +7806,24 @@
       "source_location": "L1"
     },
     {
-      "id": "illuminate_contracts_console_kernel",
-      "label": "Illuminate\\Contracts\\Console\\Kernel",
+      "id": "database_seeders_userseeder",
+      "label": "UserSeeder.php",
       "_origin": "ast",
       "community": 8,
       "community_name": "User",
       "file_type": "code",
-      "norm_label": "illuminate\\contracts\\console\\kernel",
+      "norm_label": "userseeder.php",
+      "source_file": "database/seeders/UserSeeder.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "illuminate_database_eloquent_builder",
+      "label": "Illuminate\\Database\\Eloquent\\Builder",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "User",
+      "file_type": "code",
+      "norm_label": "illuminate\\database\\eloquent\\builder",
       "source_file": "",
       "source_location": ""
     },
@@ -7762,28 +7850,6 @@
       "source_location": ""
     },
     {
-      "id": "illuminate_foundation_testing_refreshdatabase",
-      "label": "Illuminate\\Foundation\\Testing\\RefreshDatabase",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "User",
-      "file_type": "code",
-      "norm_label": "illuminate\\foundation\\testing\\refreshdatabase",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "illuminate_foundation_testing_testcase",
-      "label": "Illuminate\\Foundation\\Testing\\TestCase",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "User",
-      "file_type": "code",
-      "norm_label": "illuminate\\foundation\\testing\\testcase",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
       "id": "illuminate_notifications_notifiable",
       "label": "Illuminate\\Notifications\\Notifiable",
       "_origin": "ast",
@@ -7795,92 +7861,26 @@
       "source_location": ""
     },
     {
-      "id": "livewire_livewire",
-      "label": "Livewire\\Livewire",
+      "id": "illuminate_support_facades_hash",
+      "label": "Illuminate\\Support\\Facades\\Hash",
       "_origin": "ast",
       "community": 8,
       "community_name": "User",
       "file_type": "code",
-      "norm_label": "livewire\\livewire",
+      "norm_label": "illuminate\\support\\facades\\hash",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "tests_createsapplication",
-      "label": "CreatesApplication.php",
+      "id": "illuminate_validation_rule",
+      "label": "Illuminate\\Validation\\Rule",
       "_origin": "ast",
       "community": 8,
       "community_name": "User",
       "file_type": "code",
-      "norm_label": "createsapplication.php",
-      "source_file": "tests/CreatesApplication.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_feature_announcementtest",
-      "label": "AnnouncementTest.php",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "User",
-      "file_type": "code",
-      "norm_label": "announcementtest.php",
-      "source_file": "tests/Feature/AnnouncementTest.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_feature_pagestest",
-      "label": "PagesTest.php",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "User",
-      "file_type": "code",
-      "norm_label": "pagestest.php",
-      "source_file": "tests/Feature/PagesTest.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_feature_scoresheettest",
-      "label": "ScoreSheetTest.php",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "User",
-      "file_type": "code",
-      "norm_label": "scoresheettest.php",
-      "source_file": "tests/Feature/ScoreSheetTest.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_feature_tabulatortest",
-      "label": "TabulatorTest.php",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "User",
-      "file_type": "code",
-      "norm_label": "tabulatortest.php",
-      "source_file": "tests/Feature/TabulatorTest.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_feature_tiebreaktest",
-      "label": "TieBreakTest.php",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "User",
-      "file_type": "code",
-      "norm_label": "tiebreaktest.php",
-      "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_testcase",
-      "label": "TestCase.php",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "User",
-      "file_type": "code",
-      "norm_label": "testcase.php",
-      "source_file": "tests/TestCase.php",
-      "source_location": "L1"
+      "norm_label": "illuminate\\validation\\rule",
+      "source_file": "",
+      "source_location": ""
     },
     {
       "id": "resources_views_admin_candidates_edit_blade",
@@ -13496,7 +13496,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L203",
+      "source_location": "L211",
       "weight": 1.0
     },
     {
@@ -13508,7 +13508,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L203",
+      "source_location": "L211",
       "weight": 1.0
     },
     {
@@ -13520,7 +13520,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L166",
+      "source_location": "L174",
       "weight": 1.0
     },
     {
@@ -13532,36 +13532,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L171",
+      "source_location": "L179",
       "weight": 1.0
     },
     {
       "source": "tests_feature_tiebreaktest_tiebreaktest_scorefinal",
       "target": "app_models_scorelock_scorelock",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L176",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_feature_tiebreaktest_tiebreaktest_scoreswimwear",
-      "target": "app_scoring_segment_segment",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L183",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_feature_tiebreaktest_tiebreaktest_scoreswimwear",
-      "target": "app_models_user_user",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -13573,7 +13549,7 @@
     },
     {
       "source": "tests_feature_tiebreaktest_tiebreaktest_scoreswimwear",
-      "target": "app_models_score_score",
+      "target": "app_scoring_segment_segment",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -13585,6 +13561,30 @@
     },
     {
       "source": "tests_feature_tiebreaktest_tiebreaktest_scoreswimwear",
+      "target": "app_models_user_user",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/Feature/TieBreakTest.php",
+      "source_location": "L192",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_feature_tiebreaktest_tiebreaktest_scoreswimwear",
+      "target": "app_models_score_score",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/Feature/TieBreakTest.php",
+      "source_location": "L199",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_feature_tiebreaktest_tiebreaktest_scoreswimwear",
       "target": "app_models_scorelock_scorelock",
       "relation": "calls",
       "_origin": "ast",
@@ -13592,7 +13592,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L196",
+      "source_location": "L204",
       "weight": 1.0
     },
     {
@@ -13628,7 +13628,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L113",
+      "source_location": "L121",
       "weight": 1.0
     },
     {
@@ -13640,7 +13640,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L118",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
@@ -13652,7 +13652,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L119",
+      "source_location": "L127",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_feature_tiebreaktest_tiebreaktest_test_a_decision_is_dropped_when_a_score_changes_the_tie",
+      "target": "tests_feature_tiebreaktest_tiebreaktest_scorefinal",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/Feature/TieBreakTest.php",
+      "source_location": "L106",
       "weight": 1.0
     },
     {
@@ -13664,7 +13676,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L100",
+      "source_location": "L108",
       "weight": 1.0
     },
     {
@@ -13676,7 +13688,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L103",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -13688,19 +13700,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L105",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_feature_tiebreaktest_tiebreaktest_test_a_decision_is_dropped_when_a_score_changes_the_tie",
-      "target": "tests_feature_tiebreaktest_tiebreaktest_scorefinal",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L98",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -13712,7 +13712,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L154",
+      "source_location": "L162",
       "weight": 1.0
     },
     {
@@ -13724,7 +13724,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L157",
+      "source_location": "L165",
       "weight": 1.0
     },
     {
@@ -13736,7 +13736,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L157",
+      "source_location": "L165",
       "weight": 1.0
     },
     {
@@ -13748,7 +13748,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L158",
+      "source_location": "L166",
       "weight": 1.0
     },
     {
@@ -13760,7 +13760,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L125",
+      "source_location": "L133",
       "weight": 1.0
     },
     {
@@ -13772,7 +13772,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L130",
+      "source_location": "L138",
       "weight": 1.0
     },
     {
@@ -13784,7 +13784,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L130",
+      "source_location": "L138",
       "weight": 1.0
     },
     {
@@ -13796,7 +13796,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L135",
+      "source_location": "L143",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_feature_tiebreaktest_tiebreaktest_test_a_three_way_tie_needs_a_different_candidate_for_each_place",
+      "target": "app_scoring_tabulator_tabulator",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/Feature/TieBreakTest.php",
+      "source_location": "L101",
       "weight": 1.0
     },
     {
@@ -13808,7 +13820,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L80",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -13820,7 +13832,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L86",
+      "source_location": "L94",
       "weight": 1.0
     },
     {
@@ -13832,19 +13844,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L91",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_feature_tiebreaktest_tiebreaktest_test_a_three_way_tie_needs_a_different_candidate_for_each_place",
-      "target": "app_scoring_tabulator_tabulator",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L93",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -13873,7 +13873,7 @@
     },
     {
       "source": "tests_feature_tiebreaktest_tiebreaktest_test_a_tie_cant_be_settled_while_judges_are_still_scoring",
-      "target": "app_models_tiedecision_tiedecision",
+      "target": "tests_feature_tiebreaktest_tiebreaktest_scoreswimwear",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -13881,6 +13881,18 @@
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
       "source_location": "L75",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_feature_tiebreaktest_tiebreaktest_test_a_tie_cant_be_settled_while_judges_are_still_scoring",
+      "target": "app_models_tiedecision_tiedecision",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/Feature/TieBreakTest.php",
+      "source_location": "L83",
       "weight": 1.0
     },
     {
@@ -13892,7 +13904,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L149",
+      "source_location": "L157",
       "weight": 1.0
     },
     {
@@ -13904,7 +13916,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L149",
+      "source_location": "L157",
       "weight": 1.0
     },
     {
@@ -17888,7 +17900,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L201",
+      "source_location": "L209",
       "weight": 1.0
     },
     {
@@ -23195,13 +23207,24 @@
     },
     {
       "source": "tests_feature_tiebreaktest_tiebreaktest",
+      "target": "tests_feature_tiebreaktest_tiebreaktest_test_a_decision_is_dropped_when_a_score_changes_the_tie",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/Feature/TieBreakTest.php",
+      "source_location": "L104",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_feature_tiebreaktest_tiebreaktest",
       "target": "tests_feature_tiebreaktest_tiebreaktest_test_a_decision_can_be_cleared",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L111",
+      "source_location": "L119",
       "weight": 1.0
     },
     {
@@ -23212,7 +23235,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L122",
+      "source_location": "L130",
       "weight": 1.0
     },
     {
@@ -23223,7 +23246,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L147",
+      "source_location": "L155",
       "weight": 1.0
     },
     {
@@ -23234,7 +23257,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L152",
+      "source_location": "L160",
       "weight": 1.0
     },
     {
@@ -23245,7 +23268,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L164",
+      "source_location": "L172",
       "weight": 1.0
     },
     {
@@ -23256,7 +23279,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L181",
+      "source_location": "L189",
       "weight": 1.0
     },
     {
@@ -23267,7 +23290,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L201",
+      "source_location": "L209",
       "weight": 1.0
     },
     {
@@ -23311,18 +23334,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L78",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_feature_tiebreaktest_tiebreaktest",
-      "target": "tests_feature_tiebreaktest_tiebreaktest_test_a_decision_is_dropped_when_a_score_changes_the_tie",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/Feature/TieBreakTest.php",
-      "source_location": "L96",
+      "source_location": "L86",
       "weight": 1.0
     },
     {
@@ -23784,5 +23796,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "919373023e5a6f9769bd3b1a32fd7f6a660ebd33"
+  "built_at_commit": "54334e48bf9b1306199fc56843d83d5a2c63208e"
 }

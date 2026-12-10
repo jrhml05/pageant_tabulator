@@ -1,16 +1,16 @@
-# Graph Report - pageant_tabulator  (2026-10-26)
+# Graph Report - pageant_tabulator  (2026-10-27)
 
 ## Corpus Check
-- 142 files · ~1,664,138 words
+- 142 files · ~1,207,496 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 690 nodes · 1356 edges · 99 communities (28 shown, 27 thin omitted)
+- 690 nodes · 1357 edges · 96 communities (30 shown, 22 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `91937302`
+- Built from commit: `54334e48`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,7 +28,7 @@
 - results/round1.blade.php
 - Tabulator
 - judge.blade.php
-- Authenticate
+- Points
 - results/segment.blade.php
 - CLAUDE.md
 - Segment
@@ -41,13 +41,13 @@
 - ResultsController
 - rank({{ $candidate->id }}, {{ $r }})
 - Score
-- EncryptCookies
+- LoginController
 - Illuminate\Support\Str
-- PreventRequestsDuringMaintenance
+- CandidateController.php
 - EventServiceProvider.php
-- TrimStrings
+- Illuminate\Database\Seeder
 - CandidateController
-- TrustProxies
+- CreatesApplication
 - Kernel
 - Handler
 - Candidate
@@ -56,9 +56,6 @@
 - TrustHosts
 - AuthServiceProvider
 - logging.php
-- ValidateSignature
-- VerifyCsrfToken
-- UserController
 - web.php
 - winners.blade.php
 - candidates/edit.blade.php
@@ -98,11 +95,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (99 total, 27 thin omitted)
+## Communities (96 total, 22 thin omitted)
 
 ### Community 0 - "Controller"
-Cohesion: 0.12
-Nodes (12): ConfirmPasswordController, LoginController, Controller, HomeController, RouteServiceProvider, Illuminate\Foundation\Auth\Access\AuthorizesRequests, Illuminate\Foundation\Auth\AuthenticatesUsers, Illuminate\Foundation\Auth\ConfirmsPasswords (+4 more)
+Cohesion: 0.31
+Nodes (7): ConfirmPasswordController, Controller, Illuminate\Foundation\Auth\Access\AuthorizesRequests, Illuminate\Foundation\Auth\ConfirmsPasswords, Illuminate\Foundation\Bus\DispatchesJobs, Illuminate\Foundation\Validation\ValidatesRequests, Illuminate\Routing\Controller
 
 ### Community 1 - "score-sheet.blade.php"
 Cohesion: 0.50
@@ -121,24 +118,24 @@ Cohesion: 0.11
 Nodes (18): devDependencies, @fontsource-variable/ibm-plex-sans, @fortawesome/fontawesome-free, laravel-vite-plugin, tailwindcss, @tailwindcss/vite, vite, private (+10 more)
 
 ### Community 8 - "User"
-Cohesion: 0.07
-Nodes (11): User, Illuminate\Contracts\Console\Kernel, Illuminate\Database\Eloquent\Factories\HasFactory, Illuminate\Foundation\Auth\User, Illuminate\Foundation\Testing\RefreshDatabase, Illuminate\Foundation\Testing\TestCase, Illuminate\Notifications\Notifiable, Livewire\Livewire (+3 more)
+Cohesion: 0.06
+Nodes (11): HomeController, UserController, User, UserSeeder, Illuminate\Database\Eloquent\Builder, Illuminate\Database\Eloquent\Factories\HasFactory, Illuminate\Foundation\Auth\User, Illuminate\Notifications\Notifiable (+3 more)
 
 ### Community 9 - "RedirectIfAuthenticated.php"
 Cohesion: 0.28
 Nodes (5): RedirectIfAuthenticated, UserAccess, Closure, Illuminate\Http\RedirectResponse, Illuminate\Http\Response
 
-### Community 11 - "Tabulator"
-Cohesion: 0.13
-Nodes (5): Tabulator, PHPUnit\Framework\Attributes\DataProvider, PHPUnit\Framework\TestCase, TabulatorTest, ScoringRulesTest
+### Community 14 - "Points"
+Cohesion: 0.16
+Nodes (4): Points, PHPUnit\Framework\Attributes\DataProvider, PHPUnit\Framework\TestCase, ScoringRulesTest
 
 ### Community 19 - "CLAUDE.md"
 Cohesion: 0.22
 Nodes (7): Architecture, Commands, Gotchas, Scoring rules, Serving, UI, What this is
 
 ### Community 20 - "Segment"
-Cohesion: 0.06
-Nodes (8): TieDecision, Points, Segment, TieBreak, Illuminate\Support\Collection, self, ScoringConfigTest, TieBreakTest
+Cohesion: 0.07
+Nodes (7): TieDecision, Segment, TieBreak, Illuminate\Support\Collection, self, ScoringConfigTest, TieBreakTest
 
 ### Community 21 - "Illuminate\Http\Request"
 Cohesion: 0.36
@@ -166,19 +163,27 @@ Nodes (3): ResultsController, Announcement, AnnouncementTest
 
 ### Community 34 - "Score"
 Cohesion: 0.06
-Nodes (16): ScoreResetController, SegmentController, ScoreSheet, OpenSegment, Score, ScoreLock, ScoreReset, Barryvdh\DomPDF\Facade\Pdf (+8 more)
+Nodes (19): ScoreResetController, ScoreSheet, OpenSegment, Score, ScoreLock, ScoreReset, Barryvdh\DomPDF\Facade\Pdf, Illuminate\Database\Eloquent\Model (+11 more)
+
+### Community 35 - "LoginController"
+Cohesion: 0.24
+Nodes (4): LoginController, RouteServiceProvider, Illuminate\Foundation\Auth\AuthenticatesUsers, Illuminate\Foundation\Support\Providers\RouteServiceProvider
 
 ### Community 36 - "Illuminate\Support\Str"
 Cohesion: 0.29
 Nodes (3): UserFactory, Illuminate\Database\Eloquent\Factories\Factory, Illuminate\Support\Str
 
+### Community 38 - "CandidateController.php"
+Cohesion: 0.29
+Nodes (5): Illuminate\Foundation\Inspiring, Illuminate\Http\UploadedFile, Illuminate\Support\Facades\Artisan, Illuminate\Support\Facades\File, Illuminate\Validation\ValidationException
+
 ### Community 39 - "EventServiceProvider.php"
 Cohesion: 0.25
 Nodes (5): EventServiceProvider, Illuminate\Auth\Events\Registered, Illuminate\Auth\Listeners\SendEmailVerificationNotification, Illuminate\Foundation\Support\Providers\EventServiceProvider, Illuminate\Support\Facades\Event
 
-### Community 41 - "CandidateController"
-Cohesion: 0.09
-Nodes (13): CandidateController, CandidateSeeder, DatabaseSeeder, UserSeeder, Illuminate\Database\Seeder, Illuminate\Foundation\Inspiring, Illuminate\Http\UploadedFile, Illuminate\Support\Facades\Artisan (+5 more)
+### Community 40 - "Illuminate\Database\Seeder"
+Cohesion: 0.38
+Nodes (3): CandidateSeeder, DatabaseSeeder, Illuminate\Database\Seeder
 
 ### Community 43 - "Kernel"
 Cohesion: 0.40
@@ -189,20 +194,20 @@ Cohesion: 0.40
 Nodes (3): Handler, Illuminate\Foundation\Exceptions\Handler, Throwable
 
 ### Community 45 - "Candidate"
-Cohesion: 0.12
-Nodes (4): Candidate, Illuminate\Database\Eloquent\Builder, Illuminate\Database\Eloquent\Relations\HasMany, ScoreSheetTest
+Cohesion: 0.14
+Nodes (3): Candidate, Illuminate\Database\Eloquent\Relations\HasMany, ScoreSheetTest
 
 ### Community 50 - "Http/Kernel.php"
-Cohesion: 0.12
-Nodes (16): Kernel, Illuminate\Auth\Middleware\AuthenticateWithBasicAuth, Illuminate\Auth\Middleware\Authorize, Illuminate\Auth\Middleware\EnsureEmailIsVerified, Illuminate\Auth\Middleware\RequirePassword, Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse, Illuminate\Foundation\Http\Kernel, Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull (+8 more)
+Cohesion: 0.05
+Nodes (30): Kernel, Authenticate, EncryptCookies, PreventRequestsDuringMaintenance, TrimStrings, TrustProxies, ValidateSignature, VerifyCsrfToken (+22 more)
 
 ### Community 53 - "logging.php"
 Cohesion: 0.50
 Nodes (3): Monolog\Handler\NullHandler, Monolog\Handler\StreamHandler, Monolog\Handler\SyslogUdpHandler
 
 ### Community 60 - "web.php"
-Cohesion: 0.29
-Nodes (5): Illuminate\Cache\RateLimiting\Limit, Illuminate\Support\Facades\Auth, Illuminate\Support\Facades\RateLimiter, Illuminate\Support\Facades\Route, Illuminate\Support\Facades\Session
+Cohesion: 0.18
+Nodes (6): SegmentController, Illuminate\Cache\RateLimiting\Limit, Illuminate\Support\Facades\Auth, Illuminate\Support\Facades\RateLimiter, Illuminate\Support\Facades\Route, Illuminate\Support\Facades\Session
 
 ### Community 132 - "app.js"
 Cohesion: 0.26
@@ -215,22 +220,22 @@ Nodes (3): Decisions and reasons, Design: Mr. & Ms. LCUAA 2026 Tabulation, Ident
 ## Knowledge Gaps
 - **88 isolated node(s):** `name`, `type`, `description`, `keywords`, `license` (+83 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 265 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **22 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Segment` connect `Segment` to `Controller`, `ResultsController`, `Score`, `User`, `Tabulator`, `Illuminate\Http\Request`?**
+- **Why does `Segment` connect `Segment` to `ResultsController`, `Score`, `User`, `Tabulator`, `Points`, `Illuminate\Http\Request`, `web.php`?**
   _High betweenness centrality (0.096) - this node is a cross-community bridge._
-- **Why does `Candidate` connect `Candidate` to `Controller`, `ResultsController`, `Score`, `User`, `CandidateController`, `Tabulator`, `Segment`?**
+- **Why does `Candidate` connect `Candidate` to `ResultsController`, `Score`, `CandidateController.php`, `User`, `CandidateController`, `Illuminate\Database\Seeder`, `Tabulator`, `Segment`, `web.php`?**
   _High betweenness centrality (0.092) - this node is a cross-community bridge._
-- **Why does `User` connect `User` to `Controller`, `ResultsController`, `Score`, `CandidateController`, `Tabulator`, `Candidate`, `Segment`, `UserController`?**
+- **Why does `User` connect `User` to `ResultsController`, `Score`, `Tabulator`, `Candidate`, `Segment`, `web.php`?**
   _High betweenness centrality (0.066) - this node is a cross-community bridge._
 - **What connects `name`, `type`, `description` to the rest of the system?**
   _88 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Controller` be split into smaller, more focused modules?**
-  _Cohesion score 0.1225296442687747 - nodes in this community are weakly interconnected._
 - **Should `composer.json` be split into smaller, more focused modules?**
   _Cohesion score 0.045454545454545456 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.11052631578947368 - nodes in this community are weakly interconnected._
+- **Should `User` be split into smaller, more focused modules?**
+  _Cohesion score 0.06219426974143955 - nodes in this community are weakly interconnected._
