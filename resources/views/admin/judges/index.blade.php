@@ -26,7 +26,7 @@
         </div>
     @endif
 
-    @foreach (config('pageant.panels') as $panel => $panelLabel)
+    @foreach (config('pageant.stages') as $panel => $panelLabel)
         <section aria-labelledby="{{ $panel }}-heading" class="mb-8">
             <h2 id="{{ $panel }}-heading" class="mb-3 text-lg font-semibold">
                 {{ $panelLabel }} panel <span class="font-normal text-ink-2">({{ $data['panels'][$panel]->count() }})</span>

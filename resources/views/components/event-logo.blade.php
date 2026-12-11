@@ -1,10 +1,13 @@
 @php
-    $path = 'assets/img/lcuaa-logo.png';
+    $path = 'assets/img/logo.png';
 @endphp
 
 {{--
-    The LCUAA mark, always beside the event name, so it is decorative (empty alt). Its dark red fades
-    into the dark theme's surface, so there it sits on a small white tile.
+    The organizer's mark, always beside the event name, so it is decorative (empty alt). Renders nothing
+    until public/assets/img/logo.png is in place. A dark logo fades into the dark theme's surface, so there
+    it sits on a small white tile.
 --}}
-<img src="{{ asset($path) }}?v={{ filemtime(public_path($path)) }}" alt="" width="268" height="512" decoding="async"
-    {{ $attributes->merge(['class' => 'w-auto shrink-0 rounded-md dark:bg-white dark:px-1.5 dark:py-1']) }}>
+@if (is_file(public_path($path)))
+    <img src="{{ asset($path) }}?v={{ filemtime(public_path($path)) }}" alt="" decoding="async"
+        {{ $attributes->merge(['class' => 'w-auto shrink-0 rounded-md dark:bg-white dark:px-1.5 dark:py-1']) }}>
+@endif

@@ -23,7 +23,7 @@ class TabulatorTest extends TestCase
     public function test_a_segment_places_by_the_average_of_the_judges_totals(): void
     {
         [$a, $b, $c] = $this->only('ms', 3);
-        $judges = User::onPanel('prepageant')->get();
+        $judges = Segment::find('talent')->judges();
 
         // Totals 15, 14.5, 13 → 42.5 / 3 = 14.1666… → 14.17
         $this->score('talent', $a, $judges[0], ['skill' => 7.5, 'performance' => 7.5]);
@@ -66,7 +66,7 @@ class TabulatorTest extends TestCase
 
         // Talent is out of 100 at 15%; the rest are scored out of their weight.
         $this->scoreSegment('talent', [$a, $b, $c], [[90, 85, 80], [95, 95, 95], [70, 71, 73]]);
-        $this->scoreSegment('thematic_wear', [$a, $b, $c], [[12, 12, 12], [10, 10, 10], [14, 14, 14]]);
+        $this->scoreSegment('festival_costume', [$a, $b, $c], [[12, 12, 12], [10, 10, 10], [14, 14, 14]]);
         foreach (['swim_wear' => [12, 11, 13], 'formal_wear' => [12, 12, 12], 'beauty_of_face' => [16, 18, 15], 'wit' => [17, 16, 15]] as $segment => $points) {
             $this->scoreSegment($segment, [$a, $b, $c], array_map(fn ($p) => array_fill(0, 5, $p), $points));
         }
@@ -77,7 +77,7 @@ class TabulatorTest extends TestCase
 
         // A: talent averages 85.00, which counts 12.75 of its 15.
         $this->assertSame([8500, 1275], [$talent($a)['average'], $talent($a)['weighted']]);
-        $this->assertSame([1200, 1200], [$rows[$a->id]['segments']['thematic_wear']['average'], $rows[$a->id]['segments']['thematic_wear']['weighted']]);
+        $this->assertSame([1200, 1200], [$rows[$a->id]['segments']['festival_costume']['average'], $rows[$a->id]['segments']['festival_costume']['weighted']]);
         // C: talent averages 71.33 (71.333...), which counts 10.6995, shown as 10.70.
         $this->assertSame([7133, 1070], [$talent($c)['average'], $talent($c)['weighted']]);
 
@@ -86,20 +86,20 @@ class TabulatorTest extends TestCase
         $this->assertSame([1, 2, 3], array_map(fn ($c) => $rows[$c->id]['rank'], [$a, $b, $c]));
         $this->assertFalse(collect($rows)->contains('tied', true));
         $this->assertTrue(collect($rows)->every('complete'));
-        $this->assertSame(['talent' => 3, 'thematic_wear' => 3, 'swim_wear' => 5, 'formal_wear' => 5, 'beauty_of_face' => 5, 'wit' => 5], $result['judges']->all());
+        $this->assertSame(['talent' => 3, 'festival_costume' => 3, 'swim_wear' => 3, 'formal_wear' => 3, 'beauty_of_face' => 3, 'wit' => 3], $result['judges']->all());
     }
 
     public function test_round_one_places_by_weighted_score_while_segments_keep_their_own_winner(): void
     {
         [$a, $b] = $this->only('ms', 2);
 
-        // A wins talent and B wins thematic wear with every judge, but B's weighted total is
+        // A wins talent and B wins festival costume with every judge, but B's weighted total is
         // higher: talent's 100 and 80 count 15 and 12, so A has 15 + 10 and B 12 + 14.
         $this->scoreSegment('talent', [$a, $b], [[100, 100, 100], [80, 80, 80]]);
-        $this->scoreSegment('thematic_wear', [$a, $b], [[10, 10, 10], [14, 14, 14]]);
+        $this->scoreSegment('festival_costume', [$a, $b], [[10, 10, 10], [14, 14, 14]]);
         // Level on pageant night.
-        $this->scorePanel('pageant', $a, 0.8);
-        $this->scorePanel('pageant', $b, 0.8);
+        $this->scoreStage('pageant', $a, 0.8);
+        $this->scoreStage('pageant', $b, 0.8);
 
         $rows = collect((new Tabulator)->roundOne('ms')['rows'])->keyBy(fn ($r) => $r['candidate']->id);
 
@@ -117,9 +117,9 @@ class TabulatorTest extends TestCase
 
         // Talent 87.33 counts 13.0995 and 87.34 counts 13.101: both show as 13.10, but B is ahead.
         $this->scoreSegment('talent', [$a, $b], [[87.33, 87.33, 87.33], [87.34, 87.34, 87.34]]);
-        $this->scoreSegment('thematic_wear', [$a, $b], [[12, 12, 12], [12, 12, 12]]);
-        $this->scorePanel('pageant', $a, 0.8);
-        $this->scorePanel('pageant', $b, 0.8);
+        $this->scoreSegment('festival_costume', [$a, $b], [[12, 12, 12], [12, 12, 12]]);
+        $this->scoreStage('pageant', $a, 0.8);
+        $this->scoreStage('pageant', $b, 0.8);
 
         $rows = collect((new Tabulator)->roundOne('ms')['rows'])->keyBy(fn ($r) => $r['candidate']->id);
 
@@ -133,8 +133,8 @@ class TabulatorTest extends TestCase
     {
         [$a, $b] = $this->only('ms', 2);
 
-        $this->scorePanel('prepageant', $a, 0.8);
-        $this->scorePanel('prepageant', $b, 0.8);
+        $this->scoreStage('prepageant', $a, 0.8);
+        $this->scoreStage('prepageant', $b, 0.8);
         foreach (['swim_wear', 'formal_wear'] as $segment) {
             $this->scoreSegment($segment, [$a, $b], [[10, 10, 10, 10, 10], [10, 10, 10, 10, 10]]);
         }
@@ -155,8 +155,8 @@ class TabulatorTest extends TestCase
     {
         [$a, $b] = $this->only('ms', 2);
 
-        $this->scorePanel('prepageant', $a, 0.8);
-        $this->scorePanel('prepageant', $b, 0.8);
+        $this->scoreStage('prepageant', $a, 0.8);
+        $this->scoreStage('prepageant', $b, 0.8);
         // Pageant night totals are level (51), and so is beauty of face.
         $this->scoreSegment('swim_wear', [$a, $b], [[9, 9, 9, 9, 9], [12, 12, 12, 12, 12]]);
         $this->scoreSegment('formal_wear', [$a, $b], [[12, 12, 12, 12, 12], [12, 12, 12, 12, 12]]);
@@ -177,8 +177,8 @@ class TabulatorTest extends TestCase
         [$a, $b] = $this->only('ms', 2);
 
         foreach ([$a, $b] as $candidate) {
-            $this->scorePanel('prepageant', $candidate, 0.8);
-            $this->scorePanel('pageant', $candidate, 0.8);
+            $this->scoreStage('prepageant', $candidate, 0.8);
+            $this->scoreStage('pageant', $candidate, 0.8);
         }
 
         $result = (new Tabulator)->roundOne('ms');
@@ -196,8 +196,8 @@ class TabulatorTest extends TestCase
 
         // A 60% pre-pageant and 90% pageant night: 18 + 63 = 81. E and F: 15 + 35 = 50.
         foreach ([[$a, 0.6, 0.9], [$b, 0.7, 0.8], [$c, 0.8, 0.7], [$d, 0.9, 0.6], [$e, 0.5, 0.5], [$f, 0.5, 0.5]] as [$candidate, $pre, $night]) {
-            $this->scorePanel('prepageant', $candidate, $pre);
-            $this->scorePanel('pageant', $candidate, $night);
+            $this->scoreStage('prepageant', $candidate, $pre);
+            $this->scoreStage('pageant', $candidate, $night);
         }
 
         $result = (new Tabulator)->roundOne('mr');
@@ -214,8 +214,8 @@ class TabulatorTest extends TestCase
     public function test_round_one_before_pageant_night_counts_only_pre_pageant(): void
     {
         [$a, $b] = $this->only('ms', 2);
-        $this->scorePanel('prepageant', $a, 0.9);
-        $this->scorePanel('prepageant', $b, 0.8);
+        $this->scoreStage('prepageant', $a, 0.9);
+        $this->scoreStage('prepageant', $b, 0.8);
 
         $rows = collect((new Tabulator)->roundOne('ms')['rows'])->keyBy(fn ($r) => $r['candidate']->id);
 
@@ -228,66 +228,35 @@ class TabulatorTest extends TestCase
     public function test_casual_wear_places_on_its_own_and_leaves_both_rounds_alone(): void
     {
         [$a, $b] = $this->only('ms', 2);
-        $this->scorePanel('prepageant', $a, 0.9);
-        $this->scorePanel('prepageant', $b, 0.8);
+        $this->scoreStage('prepageant', $a, 0.9);
+        $this->scoreStage('prepageant', $b, 0.8);
         $finalists = [$a->id, $b->id];
         Candidate::whereIn('id', $finalists)->update(['is_finalist' => true]);
-        $this->scoreSegment('final', [$a, $b], [[90, 90, 90, 90, 90], [80, 80, 80, 80, 80]]);
+        $this->scoreSegment('final', [$a, $b], [[90, 90, 90], [80, 80, 80]]);
         $roundOne = (new Tabulator)->roundOne('ms');
         $roundTwo = (new Tabulator)->segment(Segment::find('final'), 'ms');
 
-        // $b is ranked first on every judge's sheet.
-        $this->rankSegment([$a, $b], [[2, 2, 2, 2, 2], [1, 1, 1, 1, 1]]);
+        // $b scores higher with every judge.
+        $this->scoreSegment('casual_wear', [$a, $b], [[12, 12, 12], [14, 14, 14]]);
         $rows = $this->casualRows();
 
-        $this->assertSame([1000, 500], [$rows[$a->id]['rank_total'], $rows[$b->id]['rank_total']]);
+        $this->assertSame([1200, 1400], [$rows[$a->id]['average'], $rows[$b->id]['average']]);
         $this->assertSame([2, 1], [$rows[$a->id]['rank'], $rows[$b->id]['rank']]);
         $this->assertEquals($roundOne, (new Tabulator)->roundOne('ms'));
         $this->assertEquals($roundTwo['rows'], (new Tabulator)->segment(Segment::find('final'), 'ms')['rows']);
     }
 
-    public function test_casual_wear_places_by_the_lowest_rank_total_and_flags_ties(): void
+    public function test_casual_wear_places_by_the_highest_average_and_flags_ties(): void
     {
         [$a, $b, $c] = $this->only('ms', 3);
-        // Totals: $a 1+1+3+2+3 = 10, $b 2+3+1+1+2 = 9, $c 3+2+2+3+1 = 11.
-        $this->rankSegment([$a, $b, $c], [[1, 1, 3, 2, 3], [2, 3, 1, 1, 2], [3, 2, 2, 3, 1]]);
+        // Averages out of 15: $a 12, $b 13.5, $c 13.5.
+        $this->scoreSegment('casual_wear', [$a, $b, $c], [[12, 12, 12], [15, 13, 12.5], [13.5, 13.5, 13.5]]);
         $rows = $this->casualRows();
 
-        $this->assertSame([1000, 900, 1100], [$rows[$a->id]['rank_total'], $rows[$b->id]['rank_total'], $rows[$c->id]['rank_total']]);
-        $this->assertSame([2, 1, 3], [$rows[$a->id]['rank'], $rows[$b->id]['rank'], $rows[$c->id]['rank']]);
-        $this->assertSame([100, 100, 300, 200, 300], array_values($rows[$a->id]['totals']));
-        $this->assertFalse($rows[$b->id]['tied']);
-
-        // Equal totals share the rank and are flagged for the board; there is no tie-break.
-        Score::where(['segment' => 'casual_wear', 'candidate_id' => $c->id])->delete();
-        $this->rankSegment([$c], [[3, 2, 2, 1, 1]]);
-        $rows = $this->casualRows();
-
-        $this->assertSame([900, 900], [$rows[$b->id]['rank_total'], $rows[$c->id]['rank_total']]);
-        $this->assertSame([1, 1, 3], [$rows[$b->id]['rank'], $rows[$c->id]['rank'], $rows[$a->id]['rank']]);
+        $this->assertSame([1200, 1350, 1350], [$rows[$a->id]['average'], $rows[$b->id]['average'], $rows[$c->id]['average']]);
+        $this->assertSame([3, 1, 1], [$rows[$a->id]['rank'], $rows[$b->id]['rank'], $rows[$c->id]['rank']]);
         $this->assertTrue($rows[$b->id]['tied'] && $rows[$c->id]['tied']);
-    }
-
-    public function test_casual_wear_compares_average_ranks_until_every_judge_has_ranked(): void
-    {
-        [$a, $b] = $this->only('ms', 2);
-        // $a: 2 from every judge, total 10. $b: 1 from three judges so far, total 3 (but an average of 1).
-        $this->rankSegment([$a], [[2, 2, 2, 2, 2]]);
-        $judges = User::onPanel('pageant')->get();
-        foreach ($judges->take(3) as $judge) {
-            $this->score('casual_wear', $b, $judge, ['rank' => 1]);
-        }
-        $rows = $this->casualRows();
-
-        $this->assertSame(300, $rows[$b->id]['rank_total']);
-        $this->assertSame(3, $rows[$b->id]['counted']);
-        $this->assertSame([1, 2], [$rows[$b->id]['rank'], $rows[$a->id]['rank']]);
-
-        // A judge ranking $b 5th puts the averages at 2 and 2: level, even though the totals differ.
-        $this->score('casual_wear', $b, $judges[3], ['rank' => 5]);
-        $rows = $this->casualRows();
-        $this->assertSame([800, 1000], [$rows[$b->id]['rank_total'], $rows[$a->id]['rank_total']]);
-        $this->assertSame([1, 1], [$rows[$b->id]['rank'], $rows[$a->id]['rank']]);
+        $this->assertFalse($rows[$a->id]['tied']);
     }
 
     public function test_casual_wear_scores_every_candidate_not_only_finalists(): void
@@ -301,19 +270,19 @@ class TabulatorTest extends TestCase
     public function test_a_segment_average_counts_the_judges_who_have_scored_so_far(): void
     {
         [$a, $b] = $this->only('ms', 2);
-        $judges = User::onPanel('prepageant')->get();
+        $judges = Segment::find('festival_costume')->judges();
 
         foreach ([[$a, 0.9], [$b, 0.8]] as [$candidate, $share]) {
-            $this->scorePanel('prepageant', $candidate, $share);
-            $this->scorePanel('pageant', $candidate, $share);
+            $this->scoreStage('prepageant', $candidate, $share);
+            $this->scoreStage('pageant', $candidate, $share);
         }
-        // Judge 3 has no thematic wear score for B yet.
-        Score::where('segment', 'thematic_wear')->where('candidate_id', $b->id)->where('judge_id', $judges[2]->id)->delete();
+        // Judge 3 has no festival costume score for B yet.
+        Score::where('segment', 'festival_costume')->where('candidate_id', $b->id)->where('judge_id', $judges[2]->id)->delete();
 
         $rows = collect((new Tabulator)->roundOne('ms')['rows'])->keyBy(fn ($r) => $r['candidate']->id);
-        $thematic = $rows[$b->id]['segments']['thematic_wear'];
+        $festival = $rows[$b->id]['segments']['festival_costume'];
 
-        $this->assertSame([2, 1200, 1200], [$thematic['counted'], $thematic['average'], $thematic['weighted']]);
+        $this->assertSame([2, 1200, 1200], [$festival['counted'], $festival['average'], $festival['weighted']]);
         $this->assertSame(8000, $rows[$b->id]['total']);
         $this->assertTrue($rows[$a->id]['complete']);
         $this->assertFalse($rows[$b->id]['complete']);
@@ -322,16 +291,14 @@ class TabulatorTest extends TestCase
     public function test_round_two_places_by_the_average_of_the_judges_totals(): void
     {
         [$a, $b, $c] = $this->finalists(3);
-        $judges = User::onPanel('pageant')->get();
+        $judges = Segment::find('final')->judges();
 
-        // Totals per judge for A, B, C. Averages: A 78.6, B 77, C 75. Each judge's own order
-        // differs (judge 2 puts B first, judge 4 puts C first), but only the averages count.
+        // Totals per judge for A, B, C. Averages: A 82.67, B 80, C 75. Each judge's own order
+        // differs (judge 2 puts B first and A last), but only the averages count.
         $sheets = [
             [90, 80, 70],
             [70, 90, 80],
-            [85, 85, 60],
-            [60, 70, 90],
-            [88, 60, 75],
+            [88, 70, 75],
         ];
         foreach ($sheets as $j => $totals) {
             foreach ([$a, $b, $c] as $i => $candidate) {
@@ -341,20 +308,20 @@ class TabulatorTest extends TestCase
 
         $rows = collect((new Tabulator)->segment(Segment::find('final'), 'ms')['rows'])->keyBy(fn ($r) => $r['candidate']->id);
 
-        $this->assertSame([7860, 7700, 7500], [$rows[$a->id]['average'], $rows[$b->id]['average'], $rows[$c->id]['average']]);
+        $this->assertSame([8267, 8000, 7500], [$rows[$a->id]['average'], $rows[$b->id]['average'], $rows[$c->id]['average']]);
         $this->assertSame([1, 2, 3], [$rows[$a->id]['rank'], $rows[$b->id]['rank'], $rows[$c->id]['rank']]);
         $this->assertFalse(collect($rows)->contains('tied', true));
-        $this->assertSame('Ms. LCUAA 2026', Tabulator::placement($rows[$a->id]['rank'], 'ms'));
+        $this->assertSame('Ms. UEP 2026', Tabulator::placement($rows[$a->id]['rank'], 'ms'));
         $this->assertSame('2nd runner-up', Tabulator::placement($rows[$c->id]['rank'], 'ms'));
     }
 
     public function test_an_average_counts_the_judges_who_have_scored_so_far(): void
     {
         [$a, $b, $c] = $this->finalists(3);
-        $judges = User::onPanel('pageant')->get();
+        $judges = Segment::find('final')->judges();
 
-        // Judge 5 has not scored C yet: C's 70 + 80 + 60 + 90 is divided by 4, not 5.
-        $sheets = [[90, 80, 70], [70, 90, 80], [85, 85, 60], [60, 70, 90], [88, 60, null]];
+        // Judge 3 has not scored C yet: C's 70 + 80 is divided by 2, not 3.
+        $sheets = [[90, 80, 70], [70, 90, 80], [88, 70, null]];
         foreach ($sheets as $j => $totals) {
             foreach ([$a, $b, $c] as $i => $candidate) {
                 if ($totals[$i] !== null) {
@@ -365,8 +332,8 @@ class TabulatorTest extends TestCase
 
         $rows = collect((new Tabulator)->segment(Segment::find('final'), 'ms')['rows'])->keyBy(fn ($r) => $r['candidate']->id);
 
-        $this->assertSame([5, 5, 4], [$rows[$a->id]['counted'], $rows[$b->id]['counted'], $rows[$c->id]['counted']]);
-        $this->assertSame([7860, 7700, 7500], [$rows[$a->id]['average'], $rows[$b->id]['average'], $rows[$c->id]['average']]);
+        $this->assertSame([3, 3, 2], [$rows[$a->id]['counted'], $rows[$b->id]['counted'], $rows[$c->id]['counted']]);
+        $this->assertSame([8267, 8000, 7500], [$rows[$a->id]['average'], $rows[$b->id]['average'], $rows[$c->id]['average']]);
         $this->assertSame([1, 2, 3], [$rows[$a->id]['rank'], $rows[$b->id]['rank'], $rows[$c->id]['rank']]);
     }
 
@@ -376,7 +343,7 @@ class TabulatorTest extends TestCase
         $candidates[1]->update(['is_finalist' => true]);
 
         $this->assertSame([$candidates[1]->id], Segment::find('final')->candidates('ms')->pluck('id')->all());
-        $this->assertSame('Ms. LCUAA 2026', Tabulator::placement(1, 'ms'));
+        $this->assertSame('Ms. UEP 2026', Tabulator::placement(1, 'ms'));
         $this->assertSame('4th runner-up', Tabulator::placement(5, 'mr'));
         $this->assertNull(Tabulator::placement(6, 'mr'));
     }
@@ -400,11 +367,11 @@ class TabulatorTest extends TestCase
         return $keep;
     }
 
-    /** Every judge on the panel gives the candidate $share of the points on each Round 1 criterion. */
-    private function scorePanel(string $panel, Candidate $candidate, float $share): void
+    /** Every judge gives the candidate $share of the points on each Round 1 criterion. */
+    private function scoreStage(string $stage, Candidate $candidate, float $share): void
     {
-        foreach (Segment::inRound(1)->where('panel', $panel) as $segment) {
-            foreach (User::onPanel($panel)->get() as $judge) {
+        foreach (Segment::inRound(1)->where('stage', $stage) as $segment) {
+            foreach ($segment->judges() as $judge) {
                 $this->score($segment->key, $candidate, $judge, array_map(fn ($c) => round($c['max'] * $share, 2), $segment->criteria));
             }
         }
@@ -413,7 +380,7 @@ class TabulatorTest extends TestCase
     /** Each judge's total for a segment, per candidate (one list of judge totals each), spread over its criteria in order. */
     private function scoreSegment(string $segment, array $candidates, array $sheets): void
     {
-        $judges = User::onPanel(Segment::find($segment)->panel)->get();
+        $judges = Segment::find($segment)->judges();
         foreach ($candidates as $i => $candidate) {
             foreach ($judges as $j => $judge) {
                 $left = $sheets[$i][$j];
@@ -423,17 +390,6 @@ class TabulatorTest extends TestCase
                     $left = round($left - $points[$criterion], 2);
                 }
                 $this->score($segment, $candidate, $judge, $points);
-            }
-        }
-    }
-
-    /** Each judge's Casual wear rank, per candidate (one list of ranks each, in judge order). */
-    private function rankSegment(array $candidates, array $ranks): void
-    {
-        $judges = User::onPanel('pageant')->get();
-        foreach ($candidates as $i => $candidate) {
-            foreach ($judges as $j => $judge) {
-                $this->score('casual_wear', $candidate, $judge, ['rank' => $ranks[$i][$j]]);
             }
         }
     }

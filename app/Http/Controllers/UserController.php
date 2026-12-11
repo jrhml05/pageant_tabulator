@@ -12,8 +12,8 @@ class UserController extends Controller
     public function index()
     {
         $data['title'] = 'Judges';
-        $data['panels'] = collect(config('pageant.panels'))->map(fn ($label, $panel) => User::onPanel($panel)->get());
-        $data['unassigned'] = User::where('role', 'judge')->whereNull('panel')->orderBy('id')->get();
+        $data['panels'] = collect(config('pageant.stages'))->map(fn ($label, $panel) => User::judges($panel)->get());
+        $data['unassigned'] = User::judges()->whereNull('panel')->get();
 
         return view('admin.judges.index', compact('data'));
     }
@@ -75,7 +75,7 @@ class UserController extends Controller
         return $request->validate([
             'name' => 'required|string|max:255',
             'username' => ['required', 'string', 'max:50', 'regex:/^[A-Za-z0-9._-]+$/', Rule::unique('users')->ignore($judge)],
-            'panel' => ['required', Rule::in(array_keys(config('pageant.panels')))],
+            'panel' => ['required', Rule::in(array_keys(config('pageant.stages')))],
             'password' => [$judge ? 'nullable' : 'required', 'string', 'min:6', 'max:64'],
         ], [
             'username.regex' => 'Use letters, numbers, dots, dashes or underscores only, with no spaces.',

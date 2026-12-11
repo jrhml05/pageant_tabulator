@@ -10,13 +10,10 @@ use Illuminate\Support\Collection;
 
 /**
  * One scored segment (Talent, Swim wear, Round 2...), read from config/pageant.php. A segment
- * with no round is a separate award (Casual wear), placed on its own. A ranked segment is ranked
- * by each judge instead of scored, and its one criterion is `rank`.
+ * with no round is a separate award (Casual wear), placed on its own.
  */
 final class Segment
 {
-    public const RANK = 'rank';
-
     /**
      * @param  array<string, array{label: string, max: float}>  $criteria
      */
@@ -25,10 +22,9 @@ final class Segment
         public readonly string $label,
         public readonly string $short,
         public readonly ?int $round,
-        public readonly string $panel,
+        public readonly string $stage,
         public readonly array $criteria,
         private readonly ?float $weight = null,
-        private readonly bool $ranked = false,
     ) {}
 
     /** @return Collection<string, self> */
@@ -39,13 +35,9 @@ final class Segment
             $segment['label'],
             $segment['short'] ?? $segment['label'],
             $segment['round'] ?? null,
-            $segment['panel'],
-            // A rank's maximum is the number of candidates in the division (rankLimit()), not a fixed figure.
-            ($segment['ranked'] ?? false)
-                ? [self::RANK => ['label' => 'Rank', 'max' => 0.0]]
-                : collect($segment['criteria'])->map(fn (array $c) => ['label' => $c[0], 'max' => (float) $c[1]])->all(),
+            $segment['stage'],
+            collect($segment['criteria'])->map(fn (array $c) => ['label' => $c[0], 'max' => (float) $c[1]])->all(),
             isset($segment['weight']) ? (float) $segment['weight'] : null,
-            $segment['ranked'] ?? false,
         ));
     }
 
@@ -71,14 +63,14 @@ final class Segment
         return self::all()->filter(fn (self $segment) => $segment->isAward());
     }
 
-    /** Open segments in config order, optionally only those a panel scores. */
+    /** Open segments in config order, optionally only those a panel (a stage key) scores. */
     public static function open(?string $panel = null): Collection
     {
         $open = OpenSegment::pluck('segment');
 
         return self::all()
             ->filter(fn (self $segment) => $open->contains($segment->key))
-            ->when($panel, fn (Collection $segments) => $segments->where('panel', $panel));
+            ->when($panel, fn (Collection $segments) => $segments->where('stage', $panel));
     }
 
     public function isOpen(): bool
@@ -118,9 +110,9 @@ final class Segment
         return $hundredths === null ? null : (int) round($hundredths * $this->scale() / 100);
     }
 
-    public function panelLabel(): string
+    public function stageLabel(): string
     {
-        return config("pageant.panels.{$this->panel}");
+        return config("pageant.stages.{$this->stage}");
     }
 
     public function roundLabel(): string
@@ -134,32 +126,20 @@ final class Segment
         return $this->round === null;
     }
 
-    /** Ranked 1, 2, 3... by each judge instead of scored; the lowest rank total wins. */
-    public function isRanked(): bool
-    {
-        return $this->ranked;
-    }
-
-    /** The lowest rank a judge can give in a division: one rank per candidate. */
-    public function rankLimit(string $division): int
-    {
-        return $this->candidates($division)->count();
-    }
-
     /** Only Round 1's finalists go on to be scored in later rounds. */
     public function forFinalistsOnly(): bool
     {
         return ! $this->isAward() && $this->round > 1;
     }
 
-    /** @return Collection<int, User> */
+    /** The panel that scores this segment: the judges whose panel is its stage. @return Collection<int, User> */
     public function judges(): Collection
     {
-        return User::onPanel($this->panel)->get();
+        return User::judges($this->stage)->get();
     }
 
     /**
-     * Candidates some judge on the panel hasn't scored on every criterion, by division (only
+     * Candidates some judge hasn't scored on every criterion, by division (only
      * divisions with any). A lock-in doesn't cover a finalist saved after it, so this is how a
      * stale lock shows.
      *

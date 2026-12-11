@@ -223,8 +223,9 @@ class ResultsController extends Controller
             'laterStarted' => Segment::all()->filter(fn (Segment $segment) => $segment->forFinalistsOnly())
                 ->contains(fn (Segment $segment) => Score::where('segment', $segment->key)->whereNotNull('points')->exists()
                     || ScoreLock::where('segment', $segment->key)->exists()),
-            'judges' => Segment::inRound(1)->map->panel->unique()
-                ->flatMap(fn (string $panel) => User::onPanel($panel)->get()),
+            // Both panels: pre-pageant first, the order Round 1's columns run.
+            'judges' => Segment::inRound(1)->map->stage->unique()
+                ->flatMap(fn (string $stage) => User::judges($stage)->get()),
         ];
     }
 

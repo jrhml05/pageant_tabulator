@@ -30,10 +30,18 @@ class User extends Authenticatable
     }
 
     /**
-     * Judges on a panel, in seat order: reports label them Judge 1, 2, ... by account creation.
+     * Judges in seat order: reports label them Judge 1, 2, ... by account creation. With a panel
+     * (a stage key from config/pageant.php), only the judges who score that stage.
      */
-    public function scopeOnPanel(Builder $query, string $panel): Builder
+    public function scopeJudges(Builder $query, ?string $panel = null): Builder
     {
-        return $query->where('role', 'judge')->where('panel', $panel)->orderBy('id');
+        return $query->where('role', 'judge')
+            ->when($panel, fn (Builder $query) => $query->where('panel', $panel))
+            ->orderBy('id');
+    }
+
+    public function panelLabel(): ?string
+    {
+        return $this->panel ? config("pageant.stages.{$this->panel}") : null;
     }
 }

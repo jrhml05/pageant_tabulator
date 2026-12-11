@@ -21,7 +21,7 @@
                 <span class="flex min-w-0 flex-col leading-tight">
                     <span class="font-semibold">{{ config('pageant.event') }}</span>
                     <span class="truncate text-sm text-ink-2">
-                        {{ $judge->name }}{{ $judge->panel ? ' · '.config("pageant.panels.{$judge->panel}").' panel' : '' }}
+                        {{ $judge->name }}{{ $judge->panel ? ' · '.$judge->panelLabel().' panel' : '' }}
                     </span>
                 </span>
             </a>

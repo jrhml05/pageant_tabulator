@@ -13,7 +13,7 @@ return new class extends Migration
             $table->enum('division', ['mr', 'ms']);
             // Judges pair Mr. and Ms. candidates by this number; photos are named by it too.
             $table->unsignedSmallInteger('number');
-            $table->string('school')->nullable();
+            $table->string('college')->nullable();
             $table->boolean('is_finalist')->default(false);
             // Random call order for the top 5 announcement, set when finalists are saved.
             $table->unsignedTinyInteger('announce_order')->nullable();

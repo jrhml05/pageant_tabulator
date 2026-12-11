@@ -54,7 +54,7 @@ class PagesTest extends TestCase
         $this->get('/candidates')->assertOk();
         $this->get('/candidates/ms/create')->assertOk();
         $this->get('/candidates/mr/3/edit')->assertOk()->assertSee('No. 3');
-        $this->get('/judges')->assertOk()->assertSee('prejudge1')->assertSee('judge5');
+        $this->get('/judges')->assertOk()->assertSee('judge1')->assertSee('judge3')->assertDontSee('judge4');
         $this->get('/judges/create')->assertOk();
 
         foreach (['ms', 'mr'] as $division) {
@@ -79,14 +79,14 @@ class PagesTest extends TestCase
         // One results list in the sidebar, not one per division.
         $sidebar = $this->sidebar('/home');
         $this->assertSame(1, substr_count($sidebar, 'Overall and finalists'));
-        $this->assertStringNotContainsString('Ms. LCUAA results', $sidebar);
+        $this->assertStringNotContainsString('Ms. UEP results', $sidebar);
         $this->assertStringContainsString('href="'.route('results.segment', ['ms', 'talent']).'"', $sidebar);
         $this->assertStringContainsString('href="'.route('results.segment', ['ms', 'casual_wear']).'"', $sidebar);
 
         // The switch keeps the page and the judge tab, and marks the division shown.
         $this->get('/results/ms/talent?judge=2')->assertOk()
             ->assertSee('href="'.route('results.segment', ['mr', 'talent']).'?judge=2"', false)
-            ->assertSeeInOrder(['aria-label="Division"', 'aria-current="page"', 'Ms. LCUAA'], false);
+            ->assertSeeInOrder(['aria-label="Division"', 'aria-current="page"', 'Ms. UEP'], false);
 
         $this->get('/results/mr/round-1')->assertOk()
             ->assertSee('href="'.route('results.round1', 'ms').'"', false);
@@ -110,22 +110,30 @@ class PagesTest extends TestCase
         $this->actingAs(User::where('username', 'judge1')->first())->get('/home')->assertRedirect(route('judge.app'));
     }
 
-    public function test_opening_a_segment_sends_its_panel_straight_to_the_sheet(): void
+    public function test_opening_a_segment_sends_every_judge_straight_to_the_sheet(): void
     {
         $this->actingAs($this->admin)->post('/segments/swim_wear/open')->assertRedirect(route('home'));
 
         $judge = User::where('username', 'judge2')->first();
         $this->actingAs($judge)->get('/judge-app')->assertRedirect(route('judge.sheet', 'swim_wear'));
-        $this->actingAs($judge)->get('/judge-app/swim_wear')->assertOk()->assertSee('Beauty &amp; complexion', false);
+        $this->actingAs($judge)->get('/judge-app/swim_wear')->assertOk()->assertSee('Overall appearance &amp; presentation', false);
         $this->actingAs($judge)->getJson('/judge-app/status')->assertExactJson(['open' => ['Swim wear']]);
 
-        // The pre-pageant panel keeps waiting.
-        $pre = User::where('username', 'prejudge1')->first();
-        $this->actingAs($pre)->get('/judge-app')->assertOk()->assertSee('Nothing to score right now');
-        $this->actingAs($pre)->get('/judge-app/swim_wear')->assertRedirect(route('judge.app'));
+        foreach (Segment::find('swim_wear')->judges() as $other) {
+            $this->actingAs($other)->get('/judge-app')->assertRedirect(route('judge.sheet', 'swim_wear'));
+        }
 
+        // The pre-pageant panel doesn't score it.
+        $prejudge = User::where('username', 'prejudge1')->first();
+        $this->actingAs($prejudge)->get('/judge-app')->assertOk()->assertSee('Nothing to score right now');
+        $this->actingAs($prejudge)->getJson('/judge-app/status')->assertExactJson(['open' => []]);
+        $this->actingAs($prejudge)->get('/judge-app/swim_wear')->assertRedirect(route('judge.app'));
+
+        // Once it closes, they wait again.
         $this->actingAs($this->admin)->post('/segments/swim_wear/close');
         $this->assertSame(0, OpenSegment::count());
+        $this->actingAs($judge)->get('/judge-app')->assertOk()->assertSee('Nothing to score right now');
+        $this->actingAs($judge)->get('/judge-app/swim_wear')->assertRedirect(route('judge.app'));
     }
 
     public function test_unlock_removes_a_judges_lock(): void
@@ -194,13 +202,13 @@ class PagesTest extends TestCase
 
         // No. 6 replaces No. 5.
         $this->put('/results/ms/finalists', ['finalists' => $ms->only([1, 2, 3, 4, 6])->pluck('id')->all()])
-            ->assertSessionHas('success', '5 Ms. LCUAA finalists saved. Round 2 sheets are unlocked so the judges can score No. 6 once you open Round 2. '
+            ->assertSessionHas('success', '5 Ms. UEP finalists saved. Round 2 sheets are unlocked so the judges can score No. 6 once you open Round 2. '
                 .'They lock in again when done. No. 5 has Round 2 scores that no longer count. They are kept and count again if you tick that candidate again.');
 
         $this->assertSame(0, ScoreLock::where('segment', 'final')->count());
         // Round 1 locks are untouched, and No. 5's Round 2 scores are kept.
         $this->assertSame(1, ScoreLock::where('segment', 'wit')->count());
-        $this->assertSame(10, Score::where('segment', 'final')->where('candidate_id', $ms[5]->id)->count());
+        $this->assertSame(6, Score::where('segment', 'final')->where('candidate_id', $ms[5]->id)->count());
     }
 
     public function test_saving_finalists_who_are_all_scored_keeps_round_two_locks(): void
@@ -210,10 +218,10 @@ class PagesTest extends TestCase
 
         // The same set again, then one fewer: every finalist left is already scored.
         $this->actingAs($this->admin)->put('/results/ms/finalists', ['finalists' => $ms->only([1, 2, 3, 4, 5])->pluck('id')->all()])
-            ->assertSessionHas('success', '5 Ms. LCUAA finalists saved.');
+            ->assertSessionHas('success', '5 Ms. UEP finalists saved.');
         $this->put('/results/ms/finalists', ['finalists' => $ms->only([1, 2, 3, 4])->pluck('id')->all()]);
 
-        $this->assertSame(5, ScoreLock::where('segment', 'final')->count());
+        $this->assertSame(3, ScoreLock::where('segment', 'final')->count());
     }
 
     public function test_round_one_saves_finalists_without_a_confirm_before_round_two(): void
@@ -233,16 +241,16 @@ class PagesTest extends TestCase
 
         $this->actingAs($this->admin);
         $this->get('/results/ms/final')
-            ->assertSeeInOrder(['All 5 judges locked in, but No. 6', "isn't scored by every judge, so that average leaves judges out."])
+            ->assertSeeInOrder(['All 3 judges locked in, but No. 6', "isn't scored by every judge, so that average leaves judges out."])
             ->assertDontSee('These results are final');
-        $this->get('/home')->assertSee("All 5 judges locked in, but Ms. No. 6 isn't scored by every judge");
+        $this->get('/home')->assertSee("All 3 judges locked in, but Ms. No. 6 isn't scored by every judge");
         $this->get('/results/ms/final/winners')->assertOk()->assertHeader('content-type', 'application/pdf');
     }
 
     /** The pageant night judges score these finalists (by number) in Round 2 and lock in. */
     private function roundTwoScoredAndLocked(Collection $candidates, array $numbers): void
     {
-        $judges = User::onPanel('pageant')->get();
+        $judges = Segment::find('final')->judges();
         foreach ($numbers as $i => $number) {
             $candidates[$number]->update(['is_finalist' => true]);
             foreach ($judges as $j => $judge) {
@@ -272,7 +280,7 @@ class PagesTest extends TestCase
     private function scoreRoundOne(Collection $candidates, array $shares): void
     {
         foreach (Segment::inRound(1) as $segment) {
-            foreach (User::onPanel($segment->panel)->get() as $judge) {
+            foreach ($segment->judges() as $judge) {
                 foreach ($shares as $number => $share) {
                     foreach ($segment->criteria as $criterion => $c) {
                         Score::create(['segment' => $segment->key, 'candidate_id' => $candidates[$number]->id, 'judge_id' => $judge->id, 'criterion' => $criterion, 'points' => round($c['max'] * $share, 2)]);
@@ -282,38 +290,41 @@ class PagesTest extends TestCase
         }
     }
 
-    public function test_judge_accounts_use_a_username_and_a_panel(): void
+    public function test_judge_accounts_use_a_unique_username(): void
     {
         $this->actingAs($this->admin)->post('/judges', [
-            'name' => 'Guest judge', 'username' => 'judge6', 'panel' => 'pageant', 'password' => 'secret1',
+            'name' => 'Guest judge', 'username' => 'judge4', 'panel' => 'pageant', 'password' => 'secret1',
         ])->assertRedirect(route('judges.index'));
 
-        $this->assertSame('pageant', User::where('username', 'judge6')->value('panel'));
+        $this->assertSame('judge', User::where('username', 'judge4')->value('role'));
+        $this->assertSame(4, User::judges('pageant')->count());
+        $this->assertSame(3, User::judges('prepageant')->count());
 
+        // A judge needs a panel as well as a username of their own.
         $this->actingAs($this->admin)->post('/judges', [
-            'name' => 'Duplicate', 'username' => 'judge6', 'panel' => '', 'password' => 'secret1',
+            'name' => 'Duplicate', 'username' => 'judge4', 'password' => 'secret1',
         ])->assertSessionHasErrors(['username', 'panel']);
     }
 
-    public function test_a_candidates_college_or_university_is_saved_and_shown(): void
+    public function test_a_candidates_college_or_department_is_saved_and_shown(): void
     {
-        $this->actingAs($this->admin)->get('/candidates/ms/create')->assertSee('College/University');
+        $this->actingAs($this->admin)->get('/candidates/ms/create')->assertSee('College/Department');
 
         $this->actingAs($this->admin)
-            ->put('/candidates/ms/2', ['school' => 'Laguna College'])
+            ->put('/candidates/ms/2', ['college' => 'Laguna College'])
             ->assertRedirect(route('candidates.index'));
-        $this->assertSame('Laguna College', Candidate::division('ms')->where('number', 2)->value('school'));
+        $this->assertSame('Laguna College', Candidate::division('ms')->where('number', 2)->value('college'));
         $this->actingAs($this->admin)->get('/candidates')->assertSee('Laguna College');
 
         $this->actingAs($this->admin)
-            ->put('/candidates/ms/2', ['school' => str_repeat('x', 256)])
-            ->assertSessionHasErrors(['school' => 'The college/university must not be greater than 255 characters.']);
+            ->put('/candidates/ms/2', ['college' => str_repeat('x', 256)])
+            ->assertSessionHasErrors(['college' => 'The college/department must not be greater than 255 characters.']);
     }
 
     public function test_deleting_a_candidate_deletes_their_scores(): void
     {
         $candidate = Candidate::division('mr')->first();
-        Score::create(['segment' => 'talent', 'candidate_id' => $candidate->id, 'judge_id' => User::where('username', 'prejudge1')->value('id'), 'criterion' => 'skill', 'points' => 5]);
+        Score::create(['segment' => 'talent', 'candidate_id' => $candidate->id, 'judge_id' => User::where('username', 'judge1')->value('id'), 'criterion' => 'skill', 'points' => 5]);
 
         $this->actingAs($this->admin)->delete("/candidates/mr/{$candidate->number}")->assertRedirect(route('candidates.index'));
 
@@ -322,7 +333,7 @@ class PagesTest extends TestCase
 
     public function test_segment_sheets_show_judge_totals_and_their_average_without_judge_ranks(): void
     {
-        $judges = User::onPanel('prepageant')->get();
+        $judges = User::judges()->get();
         $first = Candidate::division('ms')->where('number', 1)->first();
         // Judge 1 gives No. 1 a total of 80, judge 2 a total of 90: an average of 85.
         foreach ([[$judges[0], 40, 40], [$judges[1], 45, 45]] as [$judge, $skill, $performance]) {
@@ -351,22 +362,22 @@ class PagesTest extends TestCase
             ->assertSeeInOrder(['Round 1 (15%)', 'of 15', 'No. '.$candidate->number, '87.33', '13.10']);
         $this->get('/results/ms/talent/print?judge=1')->assertOk();
         // A segment scored out of its own weight needs no extra column.
-        $this->get('/results/ms/thematic_wear?judge=1')->assertOk()->assertDontSee('Round 1 (');
+        $this->get('/results/ms/festival_costume?judge=1')->assertOk()->assertDontSee('Round 1 (');
     }
 
-    public function test_the_seeder_gives_each_school_one_candidate_per_division(): void
+    public function test_the_seeder_gives_each_college_one_candidate_per_division(): void
     {
         foreach (array_keys(config('pageant.divisions')) as $division) {
-            $this->assertSame(range(1, 9), Candidate::division($division)->orderBy('number')->pluck('number')->all());
-            $this->assertSame('Pateros Technological College', Candidate::division($division)->where('number', 1)->value('school'));
-            $this->assertSame('City College of Angeles', Candidate::division($division)->where('number', 9)->value('school'));
+            $this->assertSame(range(1, 11), Candidate::division($division)->orderBy('number')->pluck('number')->all());
+            $this->assertSame('College of Agriculture, Fisheries and Natural Resources', Candidate::division($division)->where('number', 1)->value('college'));
+            $this->assertSame('College of Veterinary Medicine', Candidate::division($division)->where('number', 11)->value('college'));
         }
     }
 
-    public function test_schools_show_on_printed_results_only(): void
+    public function test_colleges_show_on_printed_results_only(): void
     {
         $this->actingAs($this->admin);
-        $school = 'Pateros Technological College';
+        $school = 'College of Agriculture, Fisheries and Natural Resources';
 
         $this->get('/results/ms/round-1')->assertOk()->assertDontSee($school);
         $this->get('/results/ms/talent')->assertOk()->assertDontSee($school);
@@ -391,7 +402,7 @@ class PagesTest extends TestCase
         $candidates = Candidate::division('ms')->orderBy('number')->take(3)->get();
         Candidate::division('ms')->whereNotIn('id', $candidates->pluck('id'))->delete();
         // Every pageant-night judge scores No. 3 highest and No. 1 lowest.
-        foreach (User::onPanel('pageant')->get() as $judge) {
+        foreach (User::judges()->get() as $judge) {
             foreach ($candidates as $candidate) {
                 foreach (['substance' => 4 * $candidate->number, 'delivery' => 2 * $candidate->number] as $criterion => $points) {
                     Score::create(['segment' => 'wit', 'candidate_id' => $candidate->id, 'judge_id' => $judge->id, 'criterion' => $criterion, 'points' => $points]);
@@ -410,7 +421,7 @@ class PagesTest extends TestCase
         $result = (new Tabulator)->segment(Segment::find('wit'), 'ms');
         $html = view('admin.results.pdf.winners', [
             'division' => 'ms',
-            'label' => 'Ms. LCUAA',
+            'label' => 'Ms. UEP',
             'result' => $result,
             'winners' => Tabulator::winners($result),
         ])->render();
@@ -418,7 +429,7 @@ class PagesTest extends TestCase
         $this->assertStringContainsString('No. 3<', $html);
         $this->assertStringNotContainsString('No. 2<', $html);
         $this->assertStringNotContainsString('runner-up', $html);
-        $this->assertStringContainsString('0 of 5 judges have locked in', $html);
+        $this->assertStringContainsString('0 of 3 judges have locked in', $html);
     }
 
     public function test_round_two_prints_the_announcement_of_winners_from_the_4th_runner_up_to_the_winner(): void
@@ -436,87 +447,113 @@ class PagesTest extends TestCase
         $result = (new Tabulator)->segment(Segment::find('final'), 'ms');
         $html = view('admin.results.pdf.winners', [
             'division' => 'ms',
-            'label' => 'Ms. LCUAA',
+            'label' => 'Ms. UEP',
             'result' => $result,
             'winners' => Tabulator::winners($result),
         ])->render();
         $this->assertStringContainsString('Announcement of winners', $html);
-        $this->assertMatchesRegularExpression('/4th runner-up.*No\. 5<.*3rd runner-up.*No\. 4<.*2nd runner-up.*No\. 3<.*1st runner-up.*No\. 2<.*Ms\. LCUAA 2026.*No\. 1</s', $html);
+        $this->assertMatchesRegularExpression('/4th runner-up.*No\. 5<.*3rd runner-up.*No\. 4<.*2nd runner-up.*No\. 3<.*1st runner-up.*No\. 2<.*Ms\. UEP 2026.*No\. 1</s', $html);
         $this->assertStringNotContainsString('No. 6<', $html);
     }
 
-    public function test_casual_wear_results_show_each_judges_rank_and_the_rank_total(): void
+    public function test_casual_wear_results_show_each_judges_scores_and_the_average(): void
     {
         $candidates = Candidate::division('ms')->orderBy('number')->take(2)->get();
         Candidate::division('ms')->whereNotIn('id', $candidates->pluck('id'))->delete();
-        // Every judge ranks No. 2 first.
-        foreach (User::onPanel('pageant')->get() as $judge) {
+        // Every judge gives No. 1 four on each criterion (12) and No. 2 five (15).
+        foreach (User::judges('pageant')->get() as $judge) {
             foreach ($candidates as $candidate) {
-                Score::create(['segment' => 'casual_wear', 'candidate_id' => $candidate->id, 'judge_id' => $judge->id, 'criterion' => 'rank', 'points' => 3 - $candidate->number]);
+                foreach (['attire', 'confidence', 'poise'] as $criterion) {
+                    Score::create(['segment' => 'casual_wear', 'candidate_id' => $candidate->id, 'judge_id' => $judge->id, 'criterion' => $criterion, 'points' => 3 + $candidate->number]);
+                }
             }
         }
         $this->actingAs($this->admin);
 
         $this->get('/results/ms/casual_wear')->assertOk()
-            ->assertSee('Rank total')->assertSee('lowest wins')
-            ->assertSee('The lowest total places first')
-            ->assertSeeInOrder(['No. 1', '2', '2', '2', '2', '2', '10', '2', 'No. 2', '1', '1', '1', '1', '1', '5', '1'])
-            ->assertDontSee('Average');
-        $this->get('/results/ms/casual_wear?judge=1')->assertOk()->assertSee('1 is the top pick')->assertDontSee('Total<');
-        $this->get('/home')->assertOk()->assertSee('Ranked by each judge, lowest total wins');
+            ->assertSee('Average')->assertSee('of 15')
+            ->assertSeeInOrder(['No. 1', '12.00', '12.00', '12.00', '12.00', '2', 'No. 2', '15.00', '15.00', '15.00', '15.00', '1'])
+            ->assertDontSee('Rank total');
+        $this->get('/results/ms/casual_wear?judge=1')->assertOk()
+            ->assertSee('Style, creativity &amp; appropriateness of attire', false)->assertSee('Poise, bearing &amp; projection', false);
+        $this->get('/home')->assertOk()->assertSee('15 points');
         $this->get('/results/ms/casual_wear/print')->assertOk();
 
         $result = (new Tabulator)->segment(Segment::find('casual_wear'), 'ms');
         $html = view('admin.results.pdf.winners', [
             'division' => 'ms',
-            'label' => 'Ms. LCUAA',
+            'label' => 'Ms. UEP',
             'result' => $result,
             'winners' => Tabulator::winners($result),
         ])->render();
-        $this->assertStringContainsString('Rank total', $html);
-        $this->assertStringContainsString('<td>5</td>', $html);
+        $this->assertStringContainsString('Average', $html);
+        $this->assertStringContainsString('<td>15.00</td>', $html);
     }
 
-    public function test_the_lcuaa_logo_is_the_favicon_and_heads_the_sidebar_judge_header_and_printouts(): void
+    public function test_logo_slots_stay_empty_until_their_files_are_in_place(): void
     {
-        $this->assertGreaterThan(0, filesize(public_path('favicon.ico')));
-
-        $this->actingAs($this->admin)->get('/home')->assertOk()
-            ->assertSee('<link rel="icon" href="'.asset('favicon.ico').'"', false)
-            ->assertSee('assets/img/lcuaa-logo.png?v=', false);
-
-        $this->actingAs(User::where('username', 'judge1')->first())->get('/judge-app')
-            ->assertSee('assets/img/lcuaa-logo.png?v=', false);
-
-        $html = view('admin.results.pdf.announcement', [
+        $logo = public_path('assets/img/logo.png');
+        $art = public_path('assets/img/event-art-print.jpg');
+        $placed = [];
+        $announcement = fn () => view('admin.results.pdf.announcement', [
             'divisions' => collect(config('pageant.divisions'))->map(fn ($l, $d) => collect()),
         ])->render();
-        $this->assertStringContainsString('<td class="logo"><img src="data:image/png;base64,', $html);
-        $this->assertStringContainsString('<img src="data:image/jpeg;base64,', $html);
+
+        if (! is_file($logo) && ! is_file($art)) {
+            $this->actingAs($this->admin)->get('/home')->assertOk()
+                ->assertSee('Mr. &amp; Ms. UEP 2026', false)
+                ->assertDontSee('assets/img/logo.png', false);
+            $html = $announcement();
+            $this->assertStringNotContainsString('<td class="logo">', $html);
+            $this->assertStringNotContainsString('base64,', $html);
+        }
+
+        // Place stand-ins for whichever files are missing, and remove only those afterwards.
+        $image = imagecreatetruecolor(4, 4);
+        foreach ([$logo => 'imagepng', $art => 'imagejpeg'] as $path => $write) {
+            if (! is_file($path)) {
+                $write($image, $path);
+                $placed[] = $path;
+            }
+        }
+
+        try {
+            $this->actingAs($this->admin)->get('/home')->assertOk()->assertSee('assets/img/logo.png?v=', false);
+            $this->actingAs(User::where('username', 'judge1')->first())->get('/judge-app')
+                ->assertSee('assets/img/logo.png?v=', false);
+
+            $html = $announcement();
+            $this->assertStringContainsString('<td class="logo"><img src="data:image/png;base64,', $html);
+            $this->assertStringContainsString('<img src="data:image/jpeg;base64,', $html);
+        } finally {
+            array_map('unlink', $placed);
+        }
     }
 
-    public function test_every_printed_sheet_has_a_line_for_the_national_board(): void
+    public function test_the_judges_and_the_tabulator_sign_every_score_sheet(): void
     {
         $tabulator = new Tabulator;
         $talent = $tabulator->segment(Segment::find('talent'), 'ms');
-        $judges = User::where('role', 'judge')->get();
+        $lines = fn (string $html) => preg_match_all('/<div class="line">(.*?)<\/div>/', $html, $m) ? $m[1] : [];
+        $prepageant = ['Pre-pageant judge 1', 'Pre-pageant judge 2', 'Pre-pageant judge 3'];
+        $pageant = ['Judge 1', 'Judge 2', 'Judge 3'];
         $sheets = [
-            'round1' => ['result' => $tabulator->roundOne('ms'), 'judges' => $judges],
-            'segment' => ['result' => $talent, 'judge' => null, 'seat' => null, 'division' => 'ms'],
-            'judge sheet' => ['result' => $talent, 'judge' => $talent['judges']->first(), 'seat' => 1, 'division' => 'ms'],
-            'winners' => ['result' => $talent, 'winners' => collect(), 'division' => 'ms'],
+            // Round 1 is scored by both panels, so both sign it.
+            'round1' => [['result' => $tabulator->roundOne('ms'), 'judges' => User::judges()->get()], [...$prepageant, ...$pageant, 'Tabulator']],
+            'segment' => [['result' => $talent, 'judge' => null, 'seat' => null, 'division' => 'ms'], [...$prepageant, 'Tabulator']],
+            'judge sheet' => [['result' => $talent, 'judge' => $talent['judges']->first(), 'seat' => 1, 'division' => 'ms'], ['Pre-pageant judge 1', 'Tabulator']],
+            'winners' => [['result' => $talent, 'winners' => collect(), 'division' => 'ms'], [...$prepageant, 'Tabulator']],
         ];
-        foreach ($sheets as $name => $data) {
+        foreach ($sheets as $name => [$data, $signers]) {
             $view = $name === 'judge sheet' ? 'segment' : $name;
-            $html = view("admin.results.pdf.{$view}", $data + ['label' => 'Ms. LCUAA'])->render();
-            $this->assertStringContainsString('<div class="line">LCUAA National Board</div>', $html, $name);
+            $html = view("admin.results.pdf.{$view}", $data + ['label' => 'Ms. UEP'])->render();
+            $this->assertSame($signers, $lines($html), $name);
         }
 
         $announcement = view('admin.results.pdf.announcement', [
             'divisions' => collect(config('pageant.divisions'))->map(fn ($l, $d) => collect()),
         ])->render();
-        $this->assertStringContainsString('<div class="line">Tabulator</div>', $announcement);
-        $this->assertStringContainsString('<div class="line">LCUAA National Board</div>', $announcement);
+        $this->assertSame(['Tabulator'], $lines($announcement));
     }
 
     private function seedSomeScores(): void

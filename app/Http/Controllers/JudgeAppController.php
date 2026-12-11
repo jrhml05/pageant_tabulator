@@ -23,7 +23,7 @@ class JudgeAppController extends Controller
 
         return view('judge_app.index', [
             'judge' => $judge,
-            'segments' => Segment::all()->where('panel', $judge->panel),
+            'segments' => Segment::all()->where('stage', $judge->panel),
             'locked' => $locked,
         ]);
     }
@@ -43,7 +43,7 @@ class JudgeAppController extends Controller
         $judge = $request->user();
         $segment = Segment::findOrFail($segment);
 
-        if ($segment->panel !== $judge->panel || ! $segment->isOpen()) {
+        if ($segment->stage !== $judge->panel || ! $segment->isOpen()) {
             session()->flash('error', "{$segment->short} isn't open for your panel right now.");
 
             return redirect()->route('judge.app');

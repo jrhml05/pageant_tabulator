@@ -15,7 +15,6 @@
     $ties = collect($result['ties']);
     $unsettled = $final ? $ties->whereNull('order') : collect();
     $tied = collect($result['rows'])->where('tied', true)->whereNotIn('rank', $unsettled->pluck('rank'))->sortBy('rank')->groupBy('rank');
-    $ranked = $segment->isRanked();
 @endphp
 
 @section('title', "{$segment->short} · {$label}")
@@ -41,29 +40,25 @@
                 {{ $judge->name }} {{ $result['locked']->contains($judge->id) ? 'has locked in this sheet.' : 'is still scoring.' }}
             </p>
         @elseif ($judges->isEmpty())
-            <p class="text-danger">No judges are on the {{ $segment->panelLabel() }} panel. Assign some on the Judges page.</p>
+            <p class="text-danger">No judges are on the {{ $segment->stageLabel() }} panel. Add them on the Judges page.</p>
         @else
             <p @if ($waiting->isEmpty() && $missing->isNotEmpty()) role="alert" @endif
                 class="{{ $final ? 'font-medium text-success-ink' : ($waiting->isEmpty() ? 'rounded-md bg-danger-soft px-3 py-2 font-medium text-danger' : 'text-ink-2') }}">
                 <i class="fa-solid {{ $final ? 'fa-lock' : ($waiting->isEmpty() ? 'fa-triangle-exclamation' : 'fa-lock-open') }}" aria-hidden="true"></i>
                 @if ($waiting->isEmpty() && $missing->isNotEmpty())
                     All {{ $judges->count() }} judges locked in, but {{ $missing->map(fn ($row) => 'No. '.$row['candidate']->number)->join(', ', ' and ') }}
-                    {{ $missing->count() === 1 ? "isn't" : "aren't" }} {{ $ranked ? 'ranked' : 'scored' }} by every judge, so {{ $missing->count() === 1 ? 'that '.($ranked ? 'total' : 'average').' leaves judges out' : 'those '.($ranked ? 'totals' : 'averages').' leave judges out' }}.
-                    Unlock the judges' sheets on Scoring control so they can {{ $ranked ? 'rank' : 'score' }}.
+                    {{ $missing->count() === 1 ? "isn't scored by every judge, so that average leaves" : "aren't scored by every judge, so those averages leave" }} judges out.
+                    Unlock the judges' sheets on Scoring control so they can score.
                 @elseif ($waiting->isEmpty())
                     All {{ $judges->count() }} judges locked in. These results are final unless a sheet is unlocked.
                 @else
                     {{ $judges->count() - $waiting->count() }} of {{ $judges->count() }} judges locked in. Waiting on {{ $waiting->pluck('name')->join(', ', ' and ') }}.
-                    {{ $ranked ? "A judge's rank counts once they give one." : "A judge's total counts toward the average once every criterion has points." }}
+                    A judge's total counts toward the average once every criterion has points.
                 @endif
             </p>
-            @if ($ranked)
-                <p class="text-ink-2">@include('admin.results.ranked-method')</p>
-            @else
-                <p class="text-ink-2">The judges' totals for each {{ $segment->forFinalistsOnly() ? 'finalist' : 'candidate' }} are added up and divided by the number of judges. The highest average, rounded to 2 decimals, places first; equal averages share a {{ $segment->forFinalistsOnly() ? 'placement' : 'rank' }}.</p>
-            @endif
+            <p class="text-ink-2">The judges' totals for each {{ $segment->forFinalistsOnly() ? 'finalist' : 'candidate' }} are added up and divided by the number of judges. The highest average, rounded to 2 decimals, places first; equal averages share a {{ $segment->forFinalistsOnly() ? 'placement' : 'rank' }}.</p>
             @if ($segment->isAward())
-                <p class="text-ink-2">A separate award: these {{ $ranked ? 'ranks' : 'scores' }} don't count toward Round 1 or Round 2.</p>
+                <p class="text-ink-2">A separate award: these scores don't count toward Round 1 or Round 2.</p>
             @endif
             @if ($unsettled->isNotEmpty())
                 <p role="alert" class="rounded-md bg-danger-soft px-3 py-2 font-medium text-danger">

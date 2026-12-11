@@ -36,9 +36,9 @@
             <legend class="label">Panel</legend>
             <p class="mt-1 text-sm text-ink-2">A judge only sees the segments their panel scores.</p>
             <div class="mt-2 grid gap-2 sm:grid-cols-2">
-                @foreach (config('pageant.panels') as $value => $label)
+                @foreach (config('pageant.stages') as $value => $label)
                     @php
-                        $scores = collect(config('pageant.segments'))->where('panel', $value)->map(fn ($s) => $s['short'] ?? $s['label'])->join(', ');
+                        $scores = collect(config('pageant.segments'))->where('stage', $value)->map(fn ($s) => $s['short'] ?? $s['label'])->join(', ');
                     @endphp
                     <label class="flex cursor-pointer items-start gap-3 rounded-md border border-line-strong p-3 has-checked:border-accent has-checked:bg-accent-soft">
                         <input type="radio" name="panel" value="{{ $value }}" @checked($panel === $value) class="mt-1 size-4 accent-accent">

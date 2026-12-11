@@ -14,7 +14,7 @@ use Illuminate\Validation\ValidationException;
 class CandidateController extends Controller
 {
     // Field names as validation messages show them.
-    private const ATTRIBUTES = ['school' => 'college/university'];
+    private const ATTRIBUTES = ['college' => 'college/department'];
 
     public function index()
     {
@@ -42,7 +42,7 @@ class CandidateController extends Controller
 
         $validated = $request->validate([
             'number' => ['required', 'integer', 'min:1', 'max:999', Rule::unique('candidates')->where('division', $division)],
-            'school' => 'nullable|string|max:255',
+            'college' => 'nullable|string|max:255',
             'photo' => $this->photoRules(),
         ], [
             'number.unique' => "Another {$label} candidate already has this number.",
@@ -58,7 +58,7 @@ class CandidateController extends Controller
         Candidate::create([
             'division' => $division,
             'number' => $number,
-            'school' => $validated['school'] ?? null,
+            'college' => $validated['college'] ?? null,
         ]);
 
         session()->flash('success', "{$label} candidate No. {$number} added. Judges see them on their next page load.");
@@ -84,11 +84,11 @@ class CandidateController extends Controller
         $candidate = $this->find($division, $number);
 
         $validated = $request->validate([
-            'school' => 'nullable|string|max:255',
+            'college' => 'nullable|string|max:255',
             'photo' => $this->photoRules(),
         ], [], self::ATTRIBUTES);
 
-        $candidate->update(['school' => $validated['school'] ?? null]);
+        $candidate->update(['college' => $validated['college'] ?? null]);
 
         if ($request->hasFile('photo')) {
             $this->savePhoto($division, $number, $request->file('photo'));

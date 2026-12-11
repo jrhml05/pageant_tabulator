@@ -7,7 +7,7 @@
     <div class="mx-auto mt-10 max-w-xl text-center">
         @if (! $judge->panel)
             <h1 class="text-2xl font-semibold tracking-tight">You're not on a judging panel yet</h1>
-            <p class="mt-2 text-ink-2">Ask the tabulator to assign you to the pre-pageant or pageant night panel, then reload this page.</p>
+            <p class="mt-2 text-ink-2">Ask the tabulator to put you on the pre-pageant or pageant night panel, then reload this page.</p>
             <a href="{{ route('judge.app') }}" class="btn btn-secondary btn-lg mt-6">Reload</a>
         @else
             <i class="fa-solid fa-hourglass-half text-3xl text-ink-2" aria-hidden="true"></i>

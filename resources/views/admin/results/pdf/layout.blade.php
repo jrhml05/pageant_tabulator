@@ -4,19 +4,23 @@
     Sections: eyebrow, heading, content (the table), signatures (admin/results/pdf/signatures).
     Every sheet prints on one page of long bond paper, signatures included: 9 candidates with two-line
     rows and two rows of signature lines fill it, so check the page count after adding rows or notes.
-    The LCUAA mark heads every sheet on the left and the Mr. & Ms. LCUAA 2026 event logo on the right.
-    Both are inlined so dompdf needs no file access or network.
+    The organizer's mark (assets/img/logo.png) heads every sheet on the left and the event logo
+    (assets/img/event-art-print.jpg) on the right, each only once its file is in place. Both are inlined
+    so dompdf needs no file access or network.
 --}}
 @php
-    $logo = 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('assets/img/lcuaa-logo.png')));
-    $eventLogo = 'data:image/jpeg;base64,'.base64_encode(file_get_contents(public_path('assets/img/event-art-print.jpg')));
+    $inline = fn (string $path) => is_file(public_path($path))
+        ? 'data:'.mime_content_type(public_path($path)).';base64,'.base64_encode(file_get_contents(public_path($path)))
+        : null;
+    $logo = $inline('assets/img/logo.png');
+    $eventLogo = $inline('assets/img/event-art-print.jpg');
 @endphp
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>@yield('heading') · Mr. & Ms. LCUAA 2026</title>
+    <title>@yield('heading') · {{ config('pageant.event') }}</title>
     <style>
         @page {
             margin: 22pt 32pt 30pt;
@@ -41,7 +45,7 @@
         }
 
         .masthead td.logo {
-            width: 30pt;
+            width: 1%;
             padding-right: 10pt;
         }
 
@@ -167,7 +171,7 @@
             padding: 8pt 8pt;
         }
 
-        table.sheet.announce tbody td.school {
+        table.sheet.announce tbody td.college {
             text-align: left;
             font-size: 12pt;
             font-weight: normal;
@@ -179,7 +183,7 @@
             color: #3d3233;
         }
 
-        table.sheet.announce th.school {
+        table.sheet.announce th.college {
             text-align: left;
         }
 
@@ -250,7 +254,7 @@
     <div class="footer">
         <table style="width: 100%;">
             <tr>
-                <td>Mr. & Ms. LCUAA 2026 · @yield('heading')</td>
+                <td>{{ config('pageant.event') }} · @yield('heading')</td>
                 <td style="text-align: right;"><span class="page"></span></td>
             </tr>
         </table>
@@ -258,13 +262,17 @@
 
     <table class="masthead">
         <tr>
-            <td class="logo"><img src="{{ $logo }}" alt="LCUAA"></td>
+            @if ($logo)
+                <td class="logo"><img src="{{ $logo }}" alt=""></td>
+            @endif
             <td>
                 <div class="event">@yield('eyebrow')</div>
                 <h1>@yield('heading')</h1>
             </td>
             <td class="printed">
-                <img src="{{ $eventLogo }}" alt="Mr. & Ms. LCUAA 2026"><br>
+                @if ($eventLogo)
+                    <img src="{{ $eventLogo }}" alt="{{ config('pageant.event') }}"><br>
+                @endif
                 Printed {{ now()->format('j M Y, g:i A') }}
             </td>
         </tr>

@@ -26,7 +26,7 @@ class ScoreResetTest extends TestCase
         $this->seed();
         $this->admin = User::where('username', 'admin1')->first();
 
-        // Every judge scores every candidate on every criterion, and locks in.
+        // Each panel's judges score every candidate on every criterion, and locks in.
         foreach (Segment::all() as $segment) {
             foreach ($segment->judges() as $judge) {
                 foreach (Candidate::all() as $candidate) {
@@ -44,8 +44,8 @@ class ScoreResetTest extends TestCase
         $perCriterion = Candidate::count() * 3;
 
         $this->actingAs($this->admin)->get(route('reset.index'))->assertOk()
-            ->assertSee('Thematic wear')
-            ->assertSee('Relevance of the costume')
+            ->assertSee('Festival costume')
+            ->assertSee('Cultural representation & relevance')
             ->assertSee("{$perCriterion} scores")
             ->assertSee('Clear everything');
     }
@@ -58,7 +58,7 @@ class ScoreResetTest extends TestCase
         $this->assertSame(0, Score::where('segment', 'talent')->where('criterion', 'skill')->count());
         $this->assertSame(Candidate::count() * 3, Score::where('segment', 'talent')->where('criterion', 'performance')->count());
         $this->assertFalse(ScoreLock::where('segment', 'talent')->exists());
-        $this->assertTrue(ScoreLock::where('segment', 'thematic_wear')->exists());
+        $this->assertTrue(ScoreLock::where('segment', 'festival_costume')->exists());
     }
 
     public function test_an_unknown_criterion_is_not_found(): void

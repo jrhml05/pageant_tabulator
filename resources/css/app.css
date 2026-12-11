@@ -9,7 +9,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Palette from the LCUAA logo: warm neutrals plus the logo's crimson as the one accent. Crimson
+ * Warm neutrals plus one crimson accent, carried over from the LCUAA build as the event's colors. Crimson
  * marks the single primary action and the current location. Errors (out-of-range scores, ties
  * for the board, destructive buttons) use signal orange, never crimson, so they still stand out
  * against the brand; they also always carry an icon, a word or a tinted background.

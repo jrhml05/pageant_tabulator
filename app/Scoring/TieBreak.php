@@ -19,7 +19,7 @@ final class TieBreak
     /** Whether the board's order for a tie at this rank is saved here. */
     public static function settles(Segment $segment, int $rank): bool
     {
-        if ($segment->isAward() || $segment->isRanked()) {
+        if ($segment->isAward()) {
             return false;
         }
 
@@ -49,7 +49,7 @@ final class TieBreak
     public static function apply(Segment $segment, string $division, array $rows): array
     {
         $rows = array_map(fn ($row) => $row + ['decided' => false], $rows);
-        if ($segment->isAward() || $segment->isRanked()) {
+        if ($segment->isAward()) {
             return [$rows, []];
         }
 

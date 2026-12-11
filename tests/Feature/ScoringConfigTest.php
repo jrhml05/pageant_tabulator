@@ -23,12 +23,12 @@ class ScoringConfigTest extends TestCase
         $this->assertEquals(15, $talent->weight());
         $this->assertTrue($talent->isScaled());
         $this->assertSame(15, $talent->scale());
-        $this->assertSame(100, Segment::find('thematic_wear')->scale());
+        $this->assertSame(100, Segment::find('festival_costume')->scale());
     }
 
     public function test_scaled_segments_stay_exact(): void
     {
-        foreach (Segment::all()->reject(fn (Segment $s) => $s->isRanked()) as $segment) {
+        foreach (Segment::all() as $segment) {
             $this->assertSame(0, ($segment->weight() * 10000) % ($segment->maxPoints() * 100), $segment->key);
         }
     }
@@ -42,28 +42,31 @@ class ScoringConfigTest extends TestCase
         $this->assertNull($casual->round);
         $this->assertFalse($casual->forFinalistsOnly());
         $this->assertSame('Special award', $casual->roundLabel());
-        $this->assertTrue($casual->isRanked());
-        $this->assertSame([Segment::RANK], array_keys($casual->criteria));
-        $this->assertSame([], Segment::all()->except('casual_wear')->filter(fn (Segment $s) => $s->isRanked())->keys()->all());
+        $this->assertSame(['attire' => 5.0, 'confidence' => 5.0, 'poise' => 5.0], array_map(fn ($c) => $c['max'], $casual->criteria));
+        $this->assertSame(
+            ['Style, creativity & appropriateness of attire', 'Confidence & stage presence', 'Poise, bearing & projection'],
+            array_column($casual->criteria, 'label'),
+        );
+        $this->assertEquals(15, $casual->maxPoints());
+        $this->assertFalse($casual->isScaled());
         $this->assertNotContains('casual_wear', Segment::inRound(1)->keys()->merge(Segment::inRound(2)->keys()));
     }
 
     public function test_segment_weights_match_the_scoring_rules(): void
     {
-        // Casual wear is ranked, so it has no points or weight.
-        $weights = Segment::all()->reject(fn (Segment $s) => $s->isRanked())->map(fn (Segment $s) => $s->weight())->all();
+        $weights = Segment::all()->map(fn (Segment $s) => $s->weight())->all();
 
         $this->assertEquals([
-            'talent' => 15, 'thematic_wear' => 15, 'swim_wear' => 15, 'formal_wear' => 15,
-            'beauty_of_face' => 20, 'wit' => 20, 'final' => 100,
+            'talent' => 15, 'festival_costume' => 15, 'swim_wear' => 15, 'formal_wear' => 15,
+            'beauty_of_face' => 20, 'wit' => 20, 'final' => 100, 'casual_wear' => 15,
         ], $weights);
 
         // Round 1 ties go to the highest-weighted segments: Beauty of face, then Q&A.
         $this->assertSame(['beauty_of_face', 'wit'], config('pageant.tie_break'));
-        $this->assertSame(['talent', 'thematic_wear'], Segment::all()->where('panel', 'prepageant')->keys()->all());
+        $this->assertSame(['talent', 'festival_costume'], Segment::all()->where('stage', 'prepageant')->keys()->all());
         $this->assertSame(
             ['swim_wear', 'formal_wear', 'beauty_of_face', 'wit', 'final', 'casual_wear'],
-            Segment::all()->where('panel', 'pageant')->keys()->all(),
+            Segment::all()->where('stage', 'pageant')->keys()->all(),
         );
     }
 }

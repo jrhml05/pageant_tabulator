@@ -7,7 +7,7 @@
 @php
     $segments = $result['segments'];
     $judges = $result['judges'];
-    $panels = $segments->groupBy(fn ($segment) => $segment->panel, preserveKeys: true);
+    $stages = $segments->groupBy(fn ($segment) => $segment->stage, preserveKeys: true);
     $rows = collect($result['rows'])->sortBy(fn ($row) => [$row['rank'] ?? PHP_INT_MAX, $row['candidate']->number]);
     $columns = 3 + $segments->count();
 @endphp
@@ -16,15 +16,15 @@
     <thead>
         <tr>
             <th aria-hidden="true"></th>
-            @foreach ($panels as $panel => $group)
-                <th scope="colgroup" colspan="{{ $group->count() }}">{{ config("pageant.panels.{$panel}") }}<span class="sub">{{ Points::plain($group->sum(fn ($s) => $s->weight())) }}%</span></th>
+            @foreach ($stages as $stage => $group)
+                <th scope="colgroup" colspan="{{ $group->count() }}">{{ config("pageant.stages.{$stage}") }}<span class="sub">{{ Points::plain($group->sum(fn ($s) => $s->weight())) }}%</span></th>
             @endforeach
             <th aria-hidden="true"></th>
             <th aria-hidden="true"></th>
         </tr>
         <tr>
             <th scope="col">Candidate</th>
-            @foreach ($panels as $group)
+            @foreach ($stages as $group)
                 @foreach ($group as $segment)
                     <th scope="col">{{ $segment->short }}<span class="sub">{{ $segment->isScaled() ? 'of '.Points::plain($segment->maxPoints()).' at ' : '' }}{{ Points::plain($segment->weight()) }}%</span></th>
                 @endforeach
@@ -41,9 +41,9 @@
                     @if ($row['candidate']->is_finalist)
                         <span class="finalist">Finalist</span>
                     @endif
-                    @if ($print && $row['candidate']->school)<span class="sub">{{ $row['candidate']->school }}</span>@endif
+                    @if ($print && $row['candidate']->college)<span class="sub">{{ $row['candidate']->college }}</span>@endif
                 </th>
-                @foreach ($panels as $group)
+                @foreach ($stages as $group)
                     @foreach ($group as $key => $segment)
                         @php $score = $row['segments'][$key]; @endphp
                         <td>

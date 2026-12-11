@@ -15,7 +15,7 @@ class SegmentController extends Controller
         $segment = Segment::findOrFail($segment);
         OpenSegment::firstOrCreate(['segment' => $segment->key]);
 
-        $message = "{$segment->short} is open. {$segment->panelLabel()} judges see it on their tablets within a few seconds.";
+        $message = "{$segment->short} is open. {$segment->stageLabel()} judges see it on their tablets within a few seconds.";
         if ($segment->forFinalistsOnly() && ! Candidate::where('is_finalist', true)->exists()) {
             session()->flash('error', "{$segment->short} is open, but no finalists are saved yet, so judges have no one to score. Save the finalists on each Round 1 results page.");
         } else {

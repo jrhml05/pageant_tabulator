@@ -62,7 +62,7 @@ Route::middleware(['auth', 'user-access:admin'])->group(function () use ($divisi
 
     Route::get('/announcement/print', [ResultsController::class, 'announcementPdf'])->name('announcement.pdf');
 
-    // Per-judge sheets use ?judge=<seat>, where seat 1 is the panel's first judge.
+    // Per-judge sheets use ?judge=<seat>, where seat 1 is the first judge.
     Route::controller(ResultsController::class)->prefix('results/{division}')->whereIn('division', $divisions)
         ->name('results.')->group(function () use ($segments) {
             Route::get('/round-1', 'roundOne')->name('round1');

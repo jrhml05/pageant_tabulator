@@ -1,6 +1,6 @@
 @extends('admin.results.pdf.layout')
 
-@php $showSchool = $divisions->flatten(1)->contains(fn ($c) => filled($c->school)); @endphp
+@php $showCollege = $divisions->flatten(1)->contains(fn ($c) => filled($c->college)); @endphp
 
 @section('eyebrow', 'For the emcee')
 @section('heading', 'Top 5 finalists')
@@ -19,8 +19,8 @@
                             <tr>
                                 <th style="width: 18%;">Call</th>
                                 <th style="width: 30%;">Candidate</th>
-                                @if ($showSchool)
-                                    <th class="school">College/University</th>
+                                @if ($showCollege)
+                                    <th class="college">College/Department</th>
                                 @endif
                             </tr>
                         </thead>
@@ -29,13 +29,13 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>No. {{ $candidate->number }}</td>
-                                    @if ($showSchool)
-                                        <td class="school">{{ $candidate->school }}</td>
+                                    @if ($showCollege)
+                                        <td class="college">{{ $candidate->college }}</td>
                                     @endif
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="{{ $showSchool ? 3 : 2 }}" class="empty">No finalists saved yet.</td>
+                                    <td colspan="{{ $showCollege ? 3 : 2 }}" class="empty">No finalists saved yet.</td>
                                 </tr>
                             @endforelse
                         </tbody>

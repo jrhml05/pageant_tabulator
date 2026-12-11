@@ -11,16 +11,16 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $judges = User::where('role', 'judge')->orderBy('id')->get();
+        $judges = User::judges()->get();
         $locks = ScoreLock::all()->groupBy('segment');
         $open = Segment::open()->keys();
 
         // Grouped the way the night runs: pre-pageant, then Round 1, Round 2 and the separate awards on pageant night.
-        $groups = Segment::all()->groupBy(fn (Segment $segment) => $segment->panel === 'prepageant'
-            ? $segment->panelLabel()
-            : "{$segment->panelLabel()}, {$segment->roundLabel()}")
+        $groups = Segment::all()->groupBy(fn (Segment $segment) => $segment->stage === 'prepageant'
+            ? $segment->stageLabel()
+            : "{$segment->stageLabel()}, {$segment->roundLabel()}")
             ->map(fn ($segments) => $segments->map(function (Segment $segment) use ($judges, $locks, $open) {
-                $panel = $judges->where('panel', $segment->panel)->values();
+                $panel = $judges->where('panel', $segment->stage)->values();
                 $locked = ($locks[$segment->key] ?? collect())->pluck('judge_id');
                 $allLocked = $panel->isNotEmpty() && $panel->every(fn ($judge) => $locked->contains($judge->id));
 

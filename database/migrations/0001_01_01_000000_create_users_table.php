@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('username')->unique();
             $table->enum('role', ['admin', 'judge'])->default('judge');
-            // Which judging panel a judge sits on; see config/pageant.php. Null for admins.
+            // The stage a judge scores (a key of pageant.stages): each stage has its own panel. Null for admins.
             $table->enum('panel', ['prepageant', 'pageant'])->nullable();
             $table->string('password');
             $table->rememberToken();

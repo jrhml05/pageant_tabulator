@@ -18,11 +18,12 @@ class UserSeeder extends Seeder
             ['admin2', 'Admin 2', 'admin', null],
         ];
 
+        // Each stage has its own panel of three.
         foreach (range(1, 3) as $n) {
             $accounts[] = ["prejudge{$n}", "Pre-pageant judge {$n}", 'judge', 'prepageant'];
         }
 
-        foreach (range(1, 5) as $n) {
+        foreach (range(1, 3) as $n) {
             $accounts[] = ["judge{$n}", "Judge {$n}", 'judge', 'pageant'];
         }
 

@@ -14,7 +14,7 @@
 {{-- Fixed 4:5 frame so cards stay aligned while photos load or when a file is missing. --}}
 <div {{ $attributes->merge(['class' => 'relative aspect-[4/5] overflow-hidden bg-surface-2']) }}>
     <span hidden class="absolute inset-0 grid place-items-center text-sm text-ink-2">No photo on file</span>
-    <img src="{{ asset($path) }}{{ $version ? "?v={$version}" : '' }}" alt="{{ $division === 'mr' ? 'Mr.' : 'Ms.' }} LCUAA candidate {{ $number }}"
+    <img src="{{ asset($path) }}{{ $version ? "?v={$version}" : '' }}" alt="{{ config("pageant.divisions.{$division}") }} candidate {{ $number }}"
         width="640" height="1016" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover"
         onerror="this.previousElementSibling.hidden = false; this.remove()">
 </div>

@@ -22,6 +22,7 @@ class ScoreSheetTest extends TestCase
     {
         parent::setUp();
         $this->seed();
+        // Talent is a pre-pageant segment, so its sheet belongs to the pre-pageant panel.
         $this->judge = User::where('username', 'prejudge1')->first();
         OpenSegment::create(['segment' => 'talent']);
     }
@@ -83,6 +84,8 @@ class ScoreSheetTest extends TestCase
 
         Livewire::actingAs($this->judge)->test(ScoreSheet::class, ['segment' => 'swim_wear'])
             ->set("points.c{$candidate->id}.beauty", '9');
+        Livewire::actingAs(User::where('username', 'judge1')->first())->test(ScoreSheet::class, ['segment' => 'talent'])
+            ->set("points.c{$candidate->id}.skill", '9');
 
         $this->assertSame(0, Score::count());
     }
@@ -98,7 +101,7 @@ class ScoreSheetTest extends TestCase
         foreach ($candidates as $candidate) {
             $sheet->set("points.c{$candidate->id}.skill", '7')->set("points.c{$candidate->id}.performance", '6.5');
         }
-        $sheet->assertSee('18 of 18 scored')->call('lock');
+        $sheet->assertSee('22 of 22 scored')->call('lock');
 
         $this->assertTrue(ScoreLock::where('segment', 'talent')->where('judge_id', $this->judge->id)->exists());
 
@@ -109,7 +112,7 @@ class ScoreSheetTest extends TestCase
 
     public function test_round_one_pairs_ms_and_mr_by_number(): void
     {
-        $this->sheet()->assertSeeInOrder(['No. 1', 'Ms. LCUAA', 'Mr. LCUAA', 'No. 2']);
+        $this->sheet()->assertSeeInOrder(['No. 1', 'Ms. UEP', 'Mr. UEP', 'No. 2']);
     }
 
     public function test_the_judge_can_show_one_division_and_the_choice_is_remembered(): void
@@ -118,15 +121,15 @@ class ScoreSheetTest extends TestCase
             ->assertSet('viewMode', 'pairs')
             ->call('showView', 'mr')
             ->assertSet('viewMode', 'mr')
-            ->assertSee('Showing Mr. LCUAA candidates only.')
-            ->assertSee('Mr. LCUAA')
-            ->assertDontSee('Ms. LCUAA')
+            ->assertSee('Showing Mr. UEP candidates only.')
+            ->assertSee('Mr. UEP')
+            ->assertDontSee('Ms. UEP')
             ->assertSee('aria-pressed="true"', false);
 
         // A new sheet (the next segment, or a reload) opens in the same view.
-        $this->sheet()->assertSet('viewMode', 'mr')->assertDontSee('Ms. LCUAA');
+        $this->sheet()->assertSet('viewMode', 'mr')->assertDontSee('Ms. UEP');
 
-        $this->sheet()->call('showView', 'pairs')->assertSeeInOrder(['No. 1', 'Ms. LCUAA', 'Mr. LCUAA']);
+        $this->sheet()->call('showView', 'pairs')->assertSeeInOrder(['No. 1', 'Ms. UEP', 'Mr. UEP']);
     }
 
     public function test_an_unknown_view_is_ignored(): void
@@ -134,7 +137,7 @@ class ScoreSheetTest extends TestCase
         $this->sheet()->call('showView', 'everyone')->assertSet('viewMode', 'pairs');
     }
 
-    public function test_judges_see_candidate_numbers_without_schools(): void
+    public function test_judges_see_candidate_numbers_without_colleges(): void
     {
         $this->sheet()->assertSee('No. 1')->assertDontSee('Pateros Technological College');
     }
@@ -147,10 +150,10 @@ class ScoreSheetTest extends TestCase
             $sheet->set("points.c{$candidate->id}", ['skill' => '6', 'performance' => '6']);
         }
 
-        $sheet->assertSee('9 of 18 scored')
-            ->assertSee('Go to Ms. candidates (9 left)')
+        $sheet->assertSee('11 of 22 scored')
+            ->assertSee('Go to Ms. candidates (11 left)')
             ->assertDontSee('Next to score');
-        $this->assertSame(18, Score::whereNotNull('points')->count());
+        $this->assertSame(22, Score::whereNotNull('points')->count());
 
         $sheet->call('showView', 'ms')->assertSee('Next to score: Ms. No. 1');
     }
@@ -166,157 +169,29 @@ class ScoreSheetTest extends TestCase
             ->assertSee('Intelligence');
     }
 
-    public function test_casual_wear_ranks_every_candidate_for_the_pageant_night_panel(): void
+    public function test_casual_wear_scores_every_candidate_on_three_criteria(): void
     {
         Candidate::where('division', 'ms')->where('number', 4)->update(['is_finalist' => true]);
+        OpenSegment::create(['segment' => 'casual_wear']);
+        $judge = User::where('username', 'judge1')->first();
         $candidate = Candidate::division('mr')->first();
 
-        $this->rankSheet()
+        $sheet = Livewire::actingAs($judge)->test(ScoreSheet::class, ['segment' => 'casual_wear'])
             ->assertSee('Special award')
-            ->assertSee('0 of 18 ranked')
-            ->assertSee('Lock in ranking')
-            ->assertSee('Your ranking')
-            ->assertSeeInOrder(['No. 1', 'Ms. LCUAA', 'Mr. LCUAA', 'No. 2'])
-            ->call('rank', $candidate->id, 1)
-            ->assertSee('1 of 18 ranked');
+            ->assertSee('0 of 22 scored')
+            ->assertSee('Style, creativity &amp; appropriateness of attire', false)
+            ->assertSee('Confidence &amp; stage presence', false)
+            ->assertSee('Poise, bearing &amp; projection', false)
+            ->set("points.c{$candidate->id}", ['attire' => '5', 'confidence' => '4.5', 'poise' => '6'])
+            ->assertSee('0 of 22 scored');
 
-        $this->assertSame([$candidate->id => 1], $this->ranks());
-    }
+        $saved = fn () => Score::where(['segment' => 'casual_wear', 'judge_id' => $judge->id, 'candidate_id' => $candidate->id])
+            ->pluck('points', 'criterion')->map(fn ($p) => $p === null ? null : (float) $p)->all();
+        // 6 is over the 5-point maximum, so nothing is saved for it.
+        $this->assertEquals(['attire' => 5.0, 'confidence' => 4.5], $saved());
 
-    public function test_giving_a_taken_rank_moves_it_and_says_so(): void
-    {
-        [$one, $two] = Candidate::division('ms')->take(2)->get();
-
-        $this->rankSheet()
-            ->call('rank', $one->id, 1)
-            ->call('rank', $two->id, 3)
-            ->call('rank', $two->id, 1)
-            ->assertSet('moved', 'Rank 1 moved from Ms. No. 1 to Ms. No. 2. Give Ms. No. 1 a rank again.')
-            ->assertSet("points.c{$one->id}.rank", '')
-            ->assertSet("points.c{$two->id}.rank", '1');
-
-        $this->assertSame([$two->id => 1], $this->ranks());
-    }
-
-    public function test_tapping_a_candidates_own_rank_again_keeps_it(): void
-    {
-        $candidate = Candidate::division('ms')->first();
-
-        $this->rankSheet()->call('rank', $candidate->id, 2)->call('rank', $candidate->id, 2);
-
-        $this->assertSame([$candidate->id => 2], $this->ranks());
-    }
-
-    public function test_each_division_is_ranked_on_its_own(): void
-    {
-        $ms = Candidate::division('ms')->first();
-        $mr = Candidate::division('mr')->first();
-
-        $this->rankSheet()->call('rank', $ms->id, 1)->call('rank', $mr->id, 1)->assertSet('moved', null);
-
-        $this->assertSame([$ms->id => 1, $mr->id => 1], $this->ranks());
-    }
-
-    public function test_a_rank_outside_the_division_or_typed_in_is_refused(): void
-    {
-        $candidate = Candidate::division('ms')->first();
-
-        $this->rankSheet()
-            ->call('rank', $candidate->id, 10)
-            ->call('rank', $candidate->id, 0)
-            ->set("points.c{$candidate->id}.rank", '4')
-            ->set("points.c{$candidate->id}", ['rank' => '5'])
-            ->assertSet("points.c{$candidate->id}.rank", '');
-
-        $this->assertSame([], $this->ranks());
-    }
-
-    public function test_a_ranking_locks_in_once_every_candidate_has_a_rank(): void
-    {
-        $sheet = $this->rankSheet();
-        $candidates = Candidate::orderBy('division')->orderBy('number')->get();
-        foreach ($candidates->slice(1) as $candidate) {
-            $sheet->call('rank', $candidate->id, $candidate->number);
-        }
-
-        $sheet->assertSee('17 of 18 ranked')->assertSee('Next to rank: Mr. No. 1')->call('lock');
-        $this->assertFalse(ScoreLock::where('segment', 'casual_wear')->exists());
-
-        $first = $candidates->first();
-        $sheet->call('rank', $first->id, $first->number)->call('lock')->assertSee('Your ranking is locked in');
-        $this->assertTrue(ScoreLock::where(['segment' => 'casual_wear', 'judge_id' => $this->casualJudge()->id])->exists());
-
-        $sheet->call('rank', $first->id, 2)->assertSet('notice', 'Your scores for this segment are locked in, so that change was not saved.');
-        $this->assertSame($first->number, $this->ranks()[$first->id]);
-    }
-
-    public function test_a_closed_ranked_segment_refuses_ranks(): void
-    {
-        $candidate = Candidate::division('ms')->first();
-        $sheet = $this->rankSheet();
-        OpenSegment::whereKey('casual_wear')->delete();
-
-        $sheet->call('rank', $candidate->id, 1)->assertSet('notice', 'The tabulator has closed Casual wear, so that change was not saved.');
-        $this->assertSame([], $this->ranks());
-    }
-
-    public function test_a_judge_can_clear_their_own_ranking(): void
-    {
-        $ms = Candidate::division('ms')->first();
-        $mr = Candidate::division('mr')->first();
-        $other = User::where('username', 'judge2')->first();
-        Score::create(['segment' => 'casual_wear', 'candidate_id' => $ms->id, 'judge_id' => $other->id, 'criterion' => 'rank', 'points' => 4]);
-
-        $this->rankSheet()->assertDontSee('Clear ranking')
-            ->call('rank', $ms->id, 1)->call('rank', $mr->id, 2)
-            ->assertSee('Clear ranking')->assertSee('Clear your Ms. and Mr. ranking?')
-            ->call('clearRanking')
-            ->assertSet("points.c{$ms->id}.rank", '')
-            ->assertSee('0 of 18 ranked');
-
-        $this->assertSame([], $this->ranks());
-        $this->assertTrue(Score::where(['segment' => 'casual_wear', 'judge_id' => $other->id])->exists());
-    }
-
-    public function test_clearing_in_one_division_view_leaves_the_other_division(): void
-    {
-        $ms = Candidate::division('ms')->first();
-        $mr = Candidate::division('mr')->first();
-
-        $this->rankSheet()->call('rank', $ms->id, 1)->call('rank', $mr->id, 1)
-            ->call('showView', 'mr')->assertSee('Clear Mr. ranking')
-            ->call('clearRanking');
-
-        $this->assertSame([$ms->id => 1], $this->ranks());
-    }
-
-    public function test_a_locked_ranking_cannot_be_cleared(): void
-    {
-        $candidate = Candidate::division('ms')->first();
-        $sheet = $this->rankSheet()->call('rank', $candidate->id, 1);
-        ScoreLock::create(['segment' => 'casual_wear', 'judge_id' => $this->casualJudge()->id]);
-
-        $sheet->call('clearRanking')->assertSet('notice', 'Your scores for this segment are locked in, so that change was not saved.');
-        $this->assertSame([$candidate->id => 1], $this->ranks());
-    }
-
-    private function rankSheet()
-    {
-        OpenSegment::firstOrCreate(['segment' => 'casual_wear']);
-
-        return Livewire::actingAs($this->casualJudge())->test(ScoreSheet::class, ['segment' => 'casual_wear']);
-    }
-
-    private function casualJudge(): User
-    {
-        return User::where('username', 'judge1')->first();
-    }
-
-    /** @return array<int, int> this judge's saved Casual wear ranks by candidate id */
-    private function ranks(): array
-    {
-        return Score::where(['segment' => 'casual_wear', 'judge_id' => $this->casualJudge()->id, 'criterion' => 'rank'])
-            ->whereNotNull('points')->orderBy('candidate_id')->pluck('points', 'candidate_id')->map(fn ($p) => (int) $p)->all();
+        $sheet->set("points.c{$candidate->id}.poise", '5')->assertSee('1 of 22 scored');
+        $this->assertEquals(['attire' => 5.0, 'confidence' => 4.5, 'poise' => 5.0], $saved());
     }
 
     private function sheet()

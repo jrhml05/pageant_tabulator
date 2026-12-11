@@ -12,24 +12,16 @@ use Illuminate\Support\Collection;
  *
  * Every figure is in hundredths (int). Equal figures share a rank and are flagged as tied for
  * the board to settle; the board's order for a Round 2 placement or a segment's first place is
- * saved and applied by TieBreak. Outside a ranked segment judges don't rank anyone: a segment
- * adds up the judges' totals, divides by the number of judges, and ranks that average, highest
- * first.
+ * saved and applied by TieBreak. Judges don't rank anyone: a segment adds up the judges'
+ * totals, divides by the number of judges, and ranks that average, highest first.
  *
  * Round 1 is placed by weighted scores: each segment's average, scaled to its weight in the
  * round, added up out of 100. The highest total wins.
- *
- * A ranked segment (Casual wear) is the exception: each judge ranks the candidates, and the
- * lowest total of their ranks wins.
  */
 final class Tabulator
 {
     /**
      * One segment for one division: each judge's points and total, the average, and its rank.
-     *
-     * In a ranked segment a judge's total is the rank they gave, `rank_total` adds the judges'
-     * ranks up, and the lowest places first. Until every judge has ranked a candidate, candidates
-     * are compared by their average rank, so a missing judge doesn't lower anyone's total.
      *
      * @return array{
      *     segment: Segment,
@@ -41,7 +33,6 @@ final class Tabulator
      *         totals: array<int, ?int>,
      *         counted: int,
      *         average: ?int,
-     *         rank_total: ?int,
      *         rank: ?int,
      *         tied: bool,
      *         decided: bool,
@@ -82,13 +73,10 @@ final class Tabulator
                 'totals' => $totals,
                 'counted' => count($counted),
                 'average' => $counted ? (int) round(array_sum($counted) / count($counted)) : null,
-                'rank_total' => $segment->isRanked() && $counted ? array_sum($counted) : null,
             ];
         }
 
-        // rank() places the highest first, so a ranked segment's averages are negated.
-        $sign = $segment->isRanked() ? -1 : 1;
-        foreach (self::rank(array_map(fn ($row) => $row['average'] === null ? null : $sign * $row['average'], $rows)) as $id => $rank) {
+        foreach (self::rank(array_map(fn ($row) => $row['average'], $rows)) as $id => $rank) {
             $rows[$id] += $rank;
         }
 
@@ -208,7 +196,7 @@ final class Tabulator
         ];
     }
 
-    /** "Ms. LCUAA 2026", "1st runner-up"... for a Round 2 rank. */
+    /** "Ms. UEP 2026", "1st runner-up"... for a Round 2 rank. */
     public static function placement(?int $rank, string $division): ?string
     {
         $title = $rank === null ? null : config("pageant.placements.{$rank}");

@@ -15,12 +15,12 @@
     <div class="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
         <div class="{{ $eventArt ? 'bg-white' : 'brand-panel' }} hidden items-center justify-center lg:flex">
             @if ($eventArt)
-                <img src="{{ asset($eventArt) }}?v={{ filemtime(public_path($eventArt)) }}" alt="Mr. & Ms. LCUAA 2026"
+                <img src="{{ asset($eventArt) }}?v={{ filemtime(public_path($eventArt)) }}" alt="{{ config('pageant.event') }}"
                     width="1600" height="990" class="max-h-dvh w-full object-contain p-12">
             @else
                 <p class="px-10 text-center font-semibold tracking-tight text-white">
                     <span class="block text-5xl">Mr. & Ms.</span>
-                    <span class="block text-7xl">LCUAA</span>
+                    <span class="block text-7xl">UEP</span>
                     <span class="mt-4 block text-3xl font-normal text-white/80 tabular-nums">2026</span>
                 </p>
             @endif
@@ -30,7 +30,7 @@
             <div class="mx-auto w-full max-w-sm">
                 {{-- Above the form, not in the art panel: that panel is hidden on phones and tablets. --}}
                 <x-event-logo class="mb-6 h-24" />
-                <p class="text-sm font-medium text-ink-2">Mr. & Ms. LCUAA 2026</p>
+                <p class="text-sm font-medium text-ink-2">{{ config('pageant.event') }}</p>
                 <h1 class="text-2xl font-semibold tracking-tight">Sign in to tabulation</h1>
                 <p class="mt-1 text-sm text-ink-2">Judges and the tabulator use the accounts set up for this event.</p>
 

@@ -29,12 +29,12 @@
         </div>
 
         <div>
-            <label for="school" class="label">College/University <span class="font-normal text-ink-2">(optional)</span></label>
-            <input id="school" name="school" type="text" autocomplete="off"
-                value="{{ old('school', $candidate?->school) }}" class="input mt-1.5"
-                @error('school') aria-invalid="true" aria-errormessage="school-error" @enderror>
-            @error('school')
-                <p id="school-error" class="field-error">{{ $message }}</p>
+            <label for="college" class="label">College/Department <span class="font-normal text-ink-2">(optional)</span></label>
+            <input id="college" name="college" type="text" autocomplete="off"
+                value="{{ old('college', $candidate?->college) }}" class="input mt-1.5"
+                @error('college') aria-invalid="true" aria-errormessage="college-error" @enderror>
+            @error('college')
+                <p id="college-error" class="field-error">{{ $message }}</p>
             @enderror
         </div>
 

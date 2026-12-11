@@ -54,11 +54,7 @@
                                 <div>
                                     <p class="font-semibold">{{ $segment->label }}</p>
                                     <p class="text-sm text-ink-2">
-                                        @if ($segment->isRanked())
-                                            Ranked by each judge, lowest total wins
-                                        @else
-                                            {{ \App\Scoring\Points::plain($segment->maxPoints()) }} points
-                                        @endif
+                                        {{ \App\Scoring\Points::plain($segment->maxPoints()) }} points
                                         @if ($segment->isScaled())
                                             · counts {{ \App\Scoring\Points::plain($segment->weight()) }}% of {{ $segment->roundLabel() }}
                                         @endif
@@ -99,7 +95,7 @@
                                 <p class="text-sm font-medium {{ $unscored->isNotEmpty() ? 'text-danger' : ($allLocked ? 'text-success-ink' : '') }}">
                                     <i class="fa-solid {{ $unscored->isNotEmpty() ? 'fa-triangle-exclamation' : ($allLocked ? 'fa-lock' : 'fa-lock-open text-ink-2') }}" aria-hidden="true"></i>
                                     @if ($judges->isEmpty())
-                                        No judges on the {{ $segment->panelLabel() }} panel
+                                        No judges on the {{ $segment->stageLabel() }} panel
                                     @elseif ($unscored->isNotEmpty())
                                         All {{ $judges->count() }} judges locked in, but {{ $unscored->join(', ', ' and ') }} {{ $unscored->count() === 1 ? "isn't" : "aren't" }} scored by every judge. Unlock their sheets so they can score.
                                     @elseif ($allLocked)

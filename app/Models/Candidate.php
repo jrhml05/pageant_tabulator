@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Candidate extends Model
 {
-    protected $fillable = ['division', 'number', 'school', 'is_finalist', 'announce_order'];
+    protected $fillable = ['division', 'number', 'college', 'is_finalist', 'announce_order'];
 
     protected $casts = [
         'number' => 'integer',

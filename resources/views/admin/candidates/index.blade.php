@@ -36,8 +36,8 @@
                                     <span class="sr-only">Edit {{ $label }} No. {{ $candidate->number }}</span>
                                 </a>
                             </div>
-                            @if ($candidate->school)
-                                <p class="-mt-1 px-3 pb-2.5 text-sm text-ink-2">{{ $candidate->school }}</p>
+                            @if ($candidate->college)
+                                <p class="-mt-1 px-3 pb-2.5 text-sm text-ink-2">{{ $candidate->college }}</p>
                             @endif
                         </li>
                     @endforeach

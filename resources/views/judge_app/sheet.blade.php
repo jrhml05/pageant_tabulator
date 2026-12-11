@@ -3,7 +3,7 @@
 @section('title', $segment->short)
 
 @section('content')
-    {{-- Only when the tabulator has more than one segment open for this panel. --}}
+    {{-- Only when the tabulator has more than one segment open. --}}
     @if ($open->count() > 1)
         <nav aria-label="Open segments" class="mb-5 max-w-full overflow-x-auto">
             <ul class="inline-flex min-w-max gap-1 rounded-lg border border-line bg-surface p-1">

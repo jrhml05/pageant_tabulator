@@ -1,7 +1,4 @@
-{{-- Signature lines, five to a row, so Round 1's ten signers take two rows. `$signers` is a list of labels; the board signs last on every printed sheet. --}}
-@php
-    $signers = [...$signers, config('pageant.board')];
-@endphp
+{{-- Signature lines, five to a row. `$signers` is a list of labels: the judges, then the Tabulator. --}}
 <table class="signatures">
     @foreach (array_chunk($signers, 5) as $row)
         <tr>

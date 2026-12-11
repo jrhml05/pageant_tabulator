@@ -1,4 +1,4 @@
-{{-- One candidate on the judge's sheet. $state comes from ScoreSheet::cardStates(). Judges see no school, only the number. --}}
+{{-- One candidate on the judge's sheet. $state comes from ScoreSheet::cardStates(). Judges see no college, only the number. --}}
 @php
     $entry = "c{$candidate->id}";
     $max = $segment->maxPoints();

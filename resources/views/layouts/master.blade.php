@@ -22,7 +22,7 @@
                 <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-3">
                     <x-event-logo class="h-10" />
                     <span class="flex flex-col leading-tight">
-                        <span class="font-semibold">Mr. & Ms. LCUAA 2026</span>
+                        <span class="font-semibold">{{ config('pageant.event') }}</span>
                         <span class="text-xs text-ink-2">Tabulation</span>
                     </span>
                 </a>
