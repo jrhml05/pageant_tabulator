@@ -368,9 +368,10 @@ class PagesTest extends TestCase
     public function test_the_seeder_gives_each_college_one_candidate_per_division(): void
     {
         foreach (array_keys(config('pageant.divisions')) as $division) {
-            $this->assertSame(range(1, 11), Candidate::division($division)->orderBy('number')->pluck('number')->all());
+            $this->assertSame(range(1, 14), Candidate::division($division)->orderBy('number')->pluck('number')->all());
             $this->assertSame('College of Agriculture, Fisheries and Natural Resources', Candidate::division($division)->where('number', 1)->value('college'));
             $this->assertSame('College of Veterinary Medicine', Candidate::division($division)->where('number', 11)->value('college'));
+            $this->assertNull(Candidate::division($division)->where('number', 14)->value('college'));
         }
     }
 

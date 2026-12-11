@@ -7,9 +7,13 @@ use Illuminate\Database\Seeder;
 
 class CandidateSeeder extends Seeder
 {
+    /** Candidates per division, numbered 1 to 14 alike in Mr. and Ms. */
+    private const COUNT = 14;
+
     /**
-     * Each college sends one Mr. and one Ms. candidate, numbered alike in both divisions. Rehearsal
-     * list of UEP Catarman's colleges: edit it, or the Candidates page, once the entries are final.
+     * Each college sends one Mr. and one Ms. candidate with the same number. Rehearsal list of
+     * UEP Catarman's colleges; Nos. 12 to 14 have none yet. Edit it, or the Candidates page,
+     * once the entries are final.
      */
     private const COLLEGES = [
         1 => 'College of Agriculture, Fisheries and Natural Resources',
@@ -28,8 +32,8 @@ class CandidateSeeder extends Seeder
     public function run(): void
     {
         foreach (array_keys(config('pageant.divisions')) as $division) {
-            foreach (self::COLLEGES as $number => $college) {
-                Candidate::updateOrCreate(['division' => $division, 'number' => $number], ['college' => $college]);
+            foreach (range(1, self::COUNT) as $number) {
+                Candidate::updateOrCreate(['division' => $division, 'number' => $number], ['college' => self::COLLEGES[$number] ?? null]);
             }
         }
     }

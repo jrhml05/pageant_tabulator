@@ -101,7 +101,7 @@ class ScoreSheetTest extends TestCase
         foreach ($candidates as $candidate) {
             $sheet->set("points.c{$candidate->id}.skill", '7')->set("points.c{$candidate->id}.performance", '6.5');
         }
-        $sheet->assertSee('22 of 22 scored')->call('lock');
+        $sheet->assertSee('28 of 28 scored')->call('lock');
 
         $this->assertTrue(ScoreLock::where('segment', 'talent')->where('judge_id', $this->judge->id)->exists());
 
@@ -150,10 +150,10 @@ class ScoreSheetTest extends TestCase
             $sheet->set("points.c{$candidate->id}", ['skill' => '6', 'performance' => '6']);
         }
 
-        $sheet->assertSee('11 of 22 scored')
-            ->assertSee('Go to Ms. candidates (11 left)')
+        $sheet->assertSee('14 of 28 scored')
+            ->assertSee('Go to Ms. candidates (14 left)')
             ->assertDontSee('Next to score');
-        $this->assertSame(22, Score::whereNotNull('points')->count());
+        $this->assertSame(28, Score::whereNotNull('points')->count());
 
         $sheet->call('showView', 'ms')->assertSee('Next to score: Ms. No. 1');
     }
@@ -178,19 +178,19 @@ class ScoreSheetTest extends TestCase
 
         $sheet = Livewire::actingAs($judge)->test(ScoreSheet::class, ['segment' => 'casual_wear'])
             ->assertSee('Special award')
-            ->assertSee('0 of 22 scored')
+            ->assertSee('0 of 28 scored')
             ->assertSee('Style, creativity &amp; appropriateness of attire', false)
             ->assertSee('Confidence &amp; stage presence', false)
             ->assertSee('Poise, bearing &amp; projection', false)
             ->set("points.c{$candidate->id}", ['attire' => '5', 'confidence' => '4.5', 'poise' => '6'])
-            ->assertSee('0 of 22 scored');
+            ->assertSee('0 of 28 scored');
 
         $saved = fn () => Score::where(['segment' => 'casual_wear', 'judge_id' => $judge->id, 'candidate_id' => $candidate->id])
             ->pluck('points', 'criterion')->map(fn ($p) => $p === null ? null : (float) $p)->all();
         // 6 is over the 5-point maximum, so nothing is saved for it.
         $this->assertEquals(['attire' => 5.0, 'confidence' => 4.5], $saved());
 
-        $sheet->set("points.c{$candidate->id}.poise", '5')->assertSee('1 of 22 scored');
+        $sheet->set("points.c{$candidate->id}.poise", '5')->assertSee('1 of 28 scored');
         $this->assertEquals(['attire' => 5.0, 'confidence' => 4.5, 'poise' => 5.0], $saved());
     }
 

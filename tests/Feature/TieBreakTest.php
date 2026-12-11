@@ -72,7 +72,7 @@ class TieBreakTest extends TestCase
             ->assertDontSee('Settle the tie');
 
         ScoreLock::where('segment', 'swim_wear')->delete();
-        $this->scoreSwimWear([1 => 12, 2 => 12, 3 => 11, 4 => 10, 5 => 9, 6 => 8, 7 => 7, 8 => 6, 9 => 5, 10 => 4, 11 => 3]);
+        $this->scoreSwimWear([1 => 12, 2 => 12, 3 => 11, 4 => 10, 5 => 9, 6 => 8, 7 => 7, 8 => 6, 9 => 5, 10 => 4, 11 => 3, 12 => 2, 13 => 1, 14 => 0]);
         ScoreLock::where('segment', 'swim_wear')->first()->delete();
         $this->get('/results/ms/swim_wear')->assertOk()
             ->assertSee("a form below the table records the board of judges' pick for the winner.")
@@ -130,7 +130,7 @@ class TieBreakTest extends TestCase
     public function test_a_round_one_segment_settles_its_winner_only(): void
     {
         // Swim wear: No. 1, 2 and 3 tie for first at 12; No. 4 and 5 tie for 4th at 10.
-        $this->scoreSwimWear([1 => 12, 2 => 12, 3 => 12, 4 => 10, 5 => 10, 6 => 9, 7 => 8, 8 => 7, 9 => 6, 10 => 5, 11 => 4]);
+        $this->scoreSwimWear([1 => 12, 2 => 12, 3 => 12, 4 => 10, 5 => 10, 6 => 9, 7 => 8, 8 => 7, 9 => 6, 10 => 5, 11 => 4, 12 => 3, 13 => 2, 14 => 1]);
 
         $this->actingAs($this->admin)->get('/results/ms/swim_wear')->assertOk()
             ->assertSee('Tied for first place: No. 1, No. 2 and No. 3.', false)

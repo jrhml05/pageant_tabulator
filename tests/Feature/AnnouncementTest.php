@@ -16,7 +16,7 @@ class AnnouncementTest extends TestCase
 
     private User $admin;
 
-    /** Ms. finalists Nos. 8–12; one judge's pageant-night totals rise with the number, so the ranking is 12, 11, 10, 9, 8. */
+    /** Ms. finalists Nos. 10–14; one judge's pageant-night totals rise with the number, so the ranking is 14, 13, 12, 11, 10. */
     private array $finalists;
 
     protected function setUp(): void
@@ -35,7 +35,7 @@ class AnnouncementTest extends TestCase
                 }
             }
         }
-        $this->finalists = Candidate::division('ms')->where('number', '>=', 7)->pluck('id')->all();
+        $this->finalists = Candidate::division('ms')->where('number', '>=', 10)->pluck('id')->all();
     }
 
     public function test_saving_finalists_draws_a_call_order_that_is_neither_ranking_nor_numbers(): void
@@ -43,9 +43,9 @@ class AnnouncementTest extends TestCase
         $this->saveFinalists($this->finalists);
 
         $order = $this->callOrder();
-        $this->assertEqualsCanonicalizing([7, 8, 9, 10, 11], $order);
-        $this->assertNotSame([7, 8, 9, 10, 11], $order);
-        $this->assertNotSame([11, 10, 9, 8, 7], $order);
+        $this->assertEqualsCanonicalizing([10, 11, 12, 13, 14], $order);
+        $this->assertNotSame([10, 11, 12, 13, 14], $order);
+        $this->assertNotSame([14, 13, 12, 11, 10], $order);
         $this->assertSame([1, 2, 3, 4, 5], Candidate::where('is_finalist', true)->orderBy('announce_order')->pluck('announce_order')->all());
     }
 
@@ -59,8 +59,8 @@ class AnnouncementTest extends TestCase
             $announcement->shuffle('ms', force: true);
             $after = $this->callOrder();
 
-            $this->assertNotSame([7, 8, 9, 10, 11], $after);
-            $this->assertNotSame([11, 10, 9, 8, 7], $after);
+            $this->assertNotSame([10, 11, 12, 13, 14], $after);
+            $this->assertNotSame([14, 13, 12, 11, 10], $after);
             $this->assertNotSame($before, $after);
         }
     }
@@ -84,7 +84,7 @@ class AnnouncementTest extends TestCase
         $this->saveFinalists([...array_slice($this->finalists, 1), $added->id]);
 
         $this->assertNull($dropped->fresh()->announce_order);
-        $this->assertEqualsCanonicalizing([4, 8, 9, 10, 11], $this->callOrder());
+        $this->assertEqualsCanonicalizing([4, 11, 12, 13, 14], $this->callOrder());
     }
 
     public function test_reshuffle_button_and_announcement_sheet(): void

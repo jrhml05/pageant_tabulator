@@ -22,7 +22,7 @@ php artisan test                # in-memory SQLite (phpunit.xml)
 php artisan test --filter=TabulatorTest
 ```
 
-Seeded accounts sign in with a username; each password equals the username: admins `admin1`, `admin2`; pre-pageant judges `prejudge1`–`prejudge3`; pageant night judges `judge1`–`judge3`. Candidates are seeded as Mr. and Ms. No. 1–11, one pair per UEP Catarman college (`CandidateSeeder`, a rehearsal list to replace with the actual entries).
+Seeded accounts sign in with a username; each password equals the username: admins `admin1`, `admin2`; pre-pageant judges `prejudge1`–`prejudge3`; pageant night judges `judge1`–`judge3`. Candidates are seeded as Mr. and Ms. No. 1–14: Nos. 1–11 carry UEP Catarman's colleges and Nos. 12–14 have no college yet (`CandidateSeeder`, a rehearsal list to replace with the actual entries).
 
 Candidate photos live in `public/assets/img/mr/` and `public/assets/img/ms/`, named by candidate number (e.g. `1.jpg`).
 

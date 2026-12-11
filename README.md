@@ -67,7 +67,7 @@ The event name and division labels ("Ms. UEP", "Mr. UEP") are set in `config/pag
 
 # Candidates
 
-Each college or department sends one Ms. and one Mr. candidate with the same number. `php artisan migrate:fresh --seed` adds UEP Catarman's 11 colleges as No. 1 to 11 (`database/seeders/CandidateSeeder.php`); edit that list or the Candidates page to match the actual entries. The college shows on the Candidates page and printed results, never to judges.
+Each college or department sends one Ms. and one Mr. candidate with the same number. `php artisan migrate:fresh --seed` adds 14 candidates per division: UEP Catarman's 11 colleges as No. 1 to 11, and Nos. 12 to 14 with no college yet (`database/seeders/CandidateSeeder.php`); edit that list or the Candidates page to match the actual entries. The college shows on the Candidates page and printed results, never to judges.
 
 # Candidate photos
 
